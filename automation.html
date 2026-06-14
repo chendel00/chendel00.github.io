@@ -141,6 +141,7 @@
 <script data-goatcounter="https://hendelsec.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:bg-black focus:text-[#f8e602] focus:px-4 focus:py-2 focus:border-2 focus:border-black mono uppercase text-xs">Saltar al contenido</a>
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -154,6 +155,8 @@
     </nav>
     <span class="bg-black text-white px-6 py-3 mono text-sm md:text-base uppercase font-bold tracking-widest whitespace-nowrap">Buenos Aires, AR</span>
   </header>
+
+  <main id="contenido" tabindex="-1">
 
   <!-- HERO -->
   <section class="border-b-2 border-black p-6 md:p-12 md:py-20 overflow-hidden relative">
@@ -411,7 +414,7 @@
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-gray-700">
-            <a href="#contacto" class="block w-full bg-white text-black text-center mono text-xs uppercase font-bold tracking-widest py-4 hover:bg-[#00f0ff] transition-colors">Pedí tu cotización →</a>
+            <a href="#contacto" class="block w-full bg-white text-black text-center mono text-xs uppercase font-bold tracking-widest py-4 shadow-[4px_4px_0_#00f0ff] hover:bg-[#00f0ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#00f0ff] transition-all">Pedí tu cotización →</a>
           </div>
         </div>
 
@@ -430,7 +433,7 @@
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-black/30">
-            <a href="#contacto" class="block w-full bg-black text-[#f8e602] text-center mono text-xs uppercase font-bold tracking-widest py-4 hover:bg-white hover:text-black transition-colors">Pedí tu cotización →</a>
+            <a href="#contacto" class="block w-full bg-black text-[#f8e602] text-center mono text-xs uppercase font-bold tracking-widest py-4 shadow-[4px_4px_0_#000] hover:bg-white hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all">Pedí tu cotización →</a>
           </div>
         </div>
 
@@ -448,7 +451,7 @@
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-gray-700">
-            <a href="#contacto" class="block w-full bg-white text-black text-center mono text-xs uppercase font-bold tracking-widest py-4 hover:bg-[#00f0ff] transition-colors">Pedí tu cotización →</a>
+            <a href="#contacto" class="block w-full bg-white text-black text-center mono text-xs uppercase font-bold tracking-widest py-4 shadow-[4px_4px_0_#00f0ff] hover:bg-[#00f0ff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#00f0ff] transition-all">Pedí tu cotización →</a>
           </div>
         </div>
 
@@ -463,7 +466,7 @@
       <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Te respondo a la brevedad. Todo bajo NDA.</p>
     </div>
 
-    <a href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20automatizar%20un%20proceso." target="_blank" rel="noopener" class="group max-w-2xl w-full mb-8 bg-[#00f0ff] text-black border-2 border-black p-6 md:p-8 flex items-center justify-between gap-4 hover:bg-black hover:text-[#00f0ff] transition-colors">
+    <a href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20automatizar%20un%20proceso." target="_blank" rel="noopener" class="group max-w-2xl w-full mb-8 bg-[#00f0ff] text-black border-2 border-black p-6 md:p-8 flex items-center justify-between gap-4 shadow-[6px_6px_0_#000] hover:bg-black hover:text-[#00f0ff] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#000] transition-all">
       <div class="flex items-center gap-4">
         <iconify-icon icon="lucide:message-circle" class="text-3xl md:text-4xl" aria-hidden="true"></iconify-icon>
         <div class="text-left">
@@ -511,28 +514,30 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre Completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors rounded-[2px]" required>
+            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre Completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
           </div>
           <div class="space-y-2">
             <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
-            <input id="f-empresa" type="text" name="empresa" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors rounded-[2px]" required>
+            <input id="f-empresa" type="text" name="empresa" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
           </div>
         </div>
         <div class="space-y-2">
           <label for="f-email" class="mono text-xs uppercase font-bold block">Email</label>
-          <input id="f-email" type="email" name="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors rounded-[2px]" required>
+          <input id="f-email" type="email" name="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
-          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="Qué proceso querés automatizar..." class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors rounded-[2px] resize-none" required></textarea>
+          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="Qué proceso querés automatizar..." class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors resize-none" required></textarea>
         </div>
-        <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl hover:bg-[#f8e602] hover:text-black border-2 border-black transition-all duration-300 rounded-[2px] disabled:opacity-60 disabled:cursor-not-allowed">
-          <span class="btn-text">Enviar</span>
+        <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#f8e602] hover:bg-[#f8e602] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#f8e602] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
+          <span class="btn-text">Quiero automatizar esto</span>
           <span class="btn-loading hidden">Enviando...</span>
         </button>
       </form>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="border-t-2 border-black p-6 md:p-12 md:flex justify-between items-end">
@@ -659,13 +664,19 @@
         if (formSuccess) {
           formSuccess.classList.remove('hidden');
           formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          formSuccess.setAttribute('tabindex', '-1');
+          formSuccess.focus({ preventScroll: true });
         }
       })
       .catch(function(err) {
         submitBtn.disabled = false;
         submitBtn.querySelector('.btn-text').classList.remove('hidden');
         submitBtn.querySelector('.btn-loading').classList.add('hidden');
-        if (formError) formError.classList.remove('hidden');
+        if (formError) {
+          formError.classList.remove('hidden');
+          formError.setAttribute('tabindex', '-1');
+          formError.focus({ preventScroll: true });
+        }
       });
     });
   }
