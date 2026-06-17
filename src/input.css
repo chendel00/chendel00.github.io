@@ -1,0 +1,13 @@
+/*
+  hendelsec.com — fuente Tailwind v3. Reemplaza al Play CDN (cdn.tailwindcss.com).
+
+  ⚠️ Build estático: si cambiás/agregás CUALQUIER clase de Tailwind en el HTML,
+  hay que REGENERAR styles.css o el cambio no se ve. Para reconstruir:
+    1) descargá el binario standalone de Tailwind v3.4.x (tailwindcss-windows-x64.exe), sin Node
+    2) desde la raíz del repo:
+         tailwindcss.exe -i src/input.css -o styles.css --minify
+  El styles.css generado es lo que cargan index/automation/caso-real.
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
