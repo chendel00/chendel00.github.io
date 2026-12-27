@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Cristian Hendel — Webs</title>
+<meta name="description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses. Buenos Aires, Argentina.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tu web, funcionando. Y alguien que la mire.">
+<meta property="og:description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses.">
+<meta property="og:url" content="https://hendelsec.com/webs">
+<meta property="og:image" content="https://hendelsec.com/og-webs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hendelsec.com/og-webs.png">
+<meta name="twitter:title" content="Cristian Hendel — Webs">
+<meta name="twitter:description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses.">
+
+<link rel="canonical" href="https://hendelsec.com/webs">
+<meta name="theme-color" content="#000000">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ff6a00'/><path d='M7 6h6v7h6V6h6v20h-6v-8h-6v8H7z' fill='%23000000'/></svg>">
+
+<link rel="stylesheet" href="./styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" integrity="sha384-ZBvlAMcOinSpqbKp+h0PpJxrDWCO8veRjvEhIc+Wg2Um8ZUKrbyNtJChA7FhNtCF" crossorigin="anonymous" defer></script>
+<style>
+  :root {
+    --orange: #ff6a00;
+    --ok: #0FFF50;
+  }
+  body {
+    font-family: 'Archivo', sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    text-rendering: optimizeLegibility;
+  }
+  .mono { font-family: 'Space Mono', monospace; }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+  /* Badge de estado: de "no abre" a "funcionando" (decorativo) */
+  .status-text { display: inline-block; min-width: 11ch; }
+  .status-dot { background: #DC2626; }
+  .is-ok .status-dot { background: var(--ok); }
+
+  /* Scanline (top of hero) - orange */
+  @keyframes flicker {
+    0%,44%,56%,100% { opacity: 1; }
+    45%,55% { opacity: 0; }
+  }
+  .scanline { animation: flicker 3s linear infinite; }
+
+  /* Títulos: que las palabras no se peguen */
+  [class*="uppercase tracking-tight"] { word-spacing: 0.08em; }
+
+  ::selection { background: #ff6a00; color: #000; }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #fff; }
+  ::-webkit-scrollbar-thumb { background: #000; border: 2px solid #fff; }
+
+  html { scroll-behavior: smooth; }
+
+  /* Scroll progress bar - orange */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: #ff6a00; width: 0%; z-index: 100;
+    transition: width 0.05s linear;
+    box-shadow: 0 0 8px rgba(255, 106, 0, 0.5);
+  }
+
+  /* Back to top - orange shadow */
+  .back-to-top {
+    position: fixed; bottom: 24px; left: 24px;
+    width: 48px; height: 48px; background: #000; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 4px 4px 0 #ff6a00; z-index: 40;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.15s;
+    border: 2px solid #000;
+  }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  .back-to-top:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #ff6a00; }
+
+  /* Sticky mobile CTA - orange accent */
+  .sticky-cta-mobile {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #000; color: #fff; padding: 14px 16px; z-index: 30;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-top: 2px solid #ff6a00;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .sticky-cta-mobile.visible { transform: translateY(0); }
+  .sticky-cta-mobile .arrow { color: #ff6a00; }
+  body.sticky-visible .floating-whatsapp { bottom: 76px; }
+
+  /* Hide floating WhatsApp when footer is visible (no tapa los íconos de redes) */
+  .floating-whatsapp.fab-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .sticky-cta-mobile { display: none; }
+  }
+
+  /* Mobile: menos elementos flotantes y safe area iOS */
+  @media (max-width: 767px) {
+    .back-to-top { display: none; }
+    .sticky-cta-mobile { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .floating-whatsapp { bottom: calc(24px + env(safe-area-inset-bottom)); }
+    body.sticky-visible .floating-whatsapp { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  }
+
+  /* Focus visible: navegación con teclado (currentColor se adapta a cada sección) */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Respeta prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+<script data-goatcounter="https://hendelsec.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:bg-black focus:text-[#ff6a00] focus:px-4 focus:py-2 focus:border-2 focus:border-black mono uppercase text-xs">Saltar al contenido</a>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="min-h-screen border-x-0 md:border-x-[20px] border-white">
+
+  <!-- HEADER -->
+  <header class="border-b-2 border-black flex flex-col md:flex-row justify-between items-start md:items-center p-6 md:px-12 py-6 md:py-8 gap-4 md:gap-6">
+    <nav class="flex items-center gap-1 md:gap-6 mono text-sm md:text-base uppercase font-black tracking-tighter">
+      <a href="./index.html" class="px-3 py-1 hover:bg-[#ff6a00] hover:text-black transition-colors">Seguridad</a>
+      <a href="./automation.html" class="px-3 py-1 hover:bg-[#ff6a00] hover:text-black transition-colors">Automatización</a>
+      <span class="bg-[#ff6a00] text-black px-3 py-1">Webs</span>
+    </nav>
+    <span class="bg-black text-white px-6 py-3 mono text-sm md:text-base uppercase font-bold tracking-widest whitespace-nowrap">Buenos Aires, AR</span>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="border-b-2 border-black p-6 md:p-12 md:py-20 overflow-hidden relative">
+    <div class="scanline absolute top-0 left-0 right-0 h-[3px] bg-[#ff6a00]"></div>
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-black leading-[0.9] uppercase tracking-tight mb-8" style="font-size: min(5.5rem, max(7.5vw, min(2.4rem, 10vw)));">
+        Tu web,<br>funcionando.<br>Y alguien<br><span class="bg-[#ff6a00] text-black px-2">que la mire.</span>
+      </h1>
+
+      <!-- Badge: estado -->
+      <div class="inline-flex items-stretch bg-black overflow-hidden mb-10" aria-hidden="true">
+        <div class="flex items-center justify-center px-3 py-2 bg-[#ff6a00]">
+          <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+            <rect x="1.5" y="2.5" width="14" height="12" stroke="#000" stroke-width="1.6"/>
+            <path d="M1.5 6.2H15.5" stroke="#000" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="flex items-center px-4 py-2.5 border-r border-[#222] mono text-xs uppercase tracking-widest" style="color:#aaa;">tu web</div>
+        <div id="status" class="is-ok flex items-center gap-2 px-4 py-2.5 mono text-xs uppercase tracking-widest text-white">
+          <span class="status-dot inline-block w-[7px] h-[7px] rounded-full pulse-dot"></span>
+          <span class="status-text">funcionando</span>
+        </div>
+      </div>
+
+      <p class="text-xl md:text-2xl max-w-2xl font-bold leading-snug">
+        Si se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses, para que no te enteres por un cliente.
+      </p>
+
+      <div class="mt-10">
+        <a href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20que%20veas%20mi%20p%C3%A1gina." target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-black text-[#ff6a00] border-2 border-black px-8 py-5 mono uppercase font-bold tracking-widest text-sm md:text-base shadow-[6px_6px_0_#ff6a00] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#ff6a00] transition-all">
+          Mandame tu web <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      var box = document.getElementById('status');
+      if (!box || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      var text = box.querySelector('.status-text');
+      box.classList.remove('is-ok');
+      text.textContent = 'no abre';
+      setTimeout(function() { text.textContent = 'arreglando'; }, 1600);
+      setTimeout(function() { text.textContent = 'funcionando'; box.classList.add('is-ok'); }, 3200);
+    })();
+  </script>
+
+  <!-- PROBLEMAS (4 cuadrantes) -->
+  <section class="grid grid-cols-1 md:grid-cols-2 border-b-2 border-black">
+
+    <article class="p-6 md:p-12 border-b-2 md:border-r-2 border-black flex flex-col justify-between min-h-[360px]">
+      <div>
+        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">No abre</span>
+        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
+        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Tu cliente entra y no ve nada</h2>
+        <p class="text-lg leading-snug mb-8">Una página en blanco, un error o un botón que no lleva a ningún lado. Desde adentro es difícil darse cuenta.</p>
+      </div>
+      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Página en blanco</span>
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Error</span>
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Botón roto</span>
+      </div>
+    </article>
+
+    <article class="p-6 md:p-12 border-b-2 border-black flex flex-col justify-between min-h-[360px]">
+      <div>
+        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Aviso del navegador</span>
+        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
+        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">&ldquo;No seguro&rdquo;, antes que tus productos</h2>
+        <p class="text-lg leading-snug mb-8">Es lo primero que lee quien entra. Suele ser un certificado vencido o mal puesto, y tiene arreglo.</p>
+      </div>
+      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
+        <span class="border border-[#DC2626] text-[#DC2626] px-3 py-1">⚠ No seguro</span>
+        <span class="px-3 py-1 text-gray-600">tu web</span>
+      </div>
+    </article>
+
+    <article class="p-6 md:p-12 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-between min-h-[360px]">
+      <div>
+        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Desactualizada</span>
+        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
+        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Quedó como el día que la hicieron</h2>
+        <p class="text-lg leading-snug mb-8">Precios viejos, un teléfono que cambió, productos que ya no vendés. Y nadie a quien pedirle el cambio.</p>
+      </div>
+      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Precios</span>
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Contacto</span>
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Catálogo</span>
+      </div>
+    </article>
+
+    <article class="p-6 md:p-12 flex flex-col justify-between min-h-[360px]">
+      <div>
+        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Pedidos y presupuestos</span>
+        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
+        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Que dejen de armarse a mano</h2>
+        <p class="text-lg leading-snug mb-8">El cliente elige, pone medidas o cantidad, y te llega el pedido listo para contestar. Sin pasar datos de un lado al otro.</p>
+      </div>
+      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Cotizador</span>
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Lista de precios</span>
+        <span class="border-l-2 border-[#ff6a00] px-3 py-1">WhatsApp</span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- PROCESO -->
+  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16">
+        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Proceso</span>
+        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
+        <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Cómo<br>trabajamos.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 border-2 border-black">
+        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
+          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">01</div>
+          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Me la mandás</h3>
+          <p class="text-sm leading-snug">Me pasás la dirección de tu web y me contás qué te gustaría que haga.</p>
+        </div>
+        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
+          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">02</div>
+          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Precio cerrado</h3>
+          <p class="text-sm leading-snug">Te digo qué tiene, qué conviene arreglar y cuánto sale. Antes de empezar.</p>
+        </div>
+        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
+          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">03</div>
+          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">La arreglo</h3>
+          <p class="text-sm leading-snug">Primero hago una copia de lo que hay. Después lo ves funcionando en tu celular.</p>
+        </div>
+        <div class="p-5 bg-black text-white">
+          <div class="mono text-xs uppercase tracking-widest text-gray-400 mb-3">04</div>
+          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">La cuido</h3>
+          <p class="text-sm leading-snug">Si querés, la reviso todos los meses. Si algo se rompe, te aviso yo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-black text-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="lg:flex lg:justify-between lg:items-end mb-16 gap-8">
+        <div>
+          <span class="mono text-sm uppercase bg-[#ff6a00] text-black px-2 py-1 mb-8 inline-block">Servicios</span>
+          <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
+          <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Tres formas<br>de trabajar<br>juntos.</h2>
+        </div>
+        <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
+          El precio lo acordamos por escrito antes de empezar. Sin sorpresas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 border-2 border-white">
+
+        <div class="p-8 xl:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-white flex flex-col justify-between lg:min-h-[420px] ">
+
+          <div>
+            <div class="flex items-baseline gap-3 mb-6">
+              <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">A</span>
+              <span class="mono text-xs uppercase text-gray-400">Arreglo</span>
+            </div>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Que vuelva a andar.</h3>
+            <ul class="space-y-3 text-sm leading-relaxed">
+              <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Errores, avisos y páginas que no abren</span></li>
+              <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Botones y formularios que no responden</span></li>
+              <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Precio cerrado, una sola vez</span></li>
+            </ul>
+          </div>
+          <div class="mt-10 pt-6 border-t border-gray-700">
+            <a href="#contacto" class="block w-full bg-white text-black text-center mono text-xs uppercase font-bold tracking-widest py-4 shadow-[4px_4px_0_#ff6a00] hover:bg-[#ff6a00] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#ff6a00] transition-all">Pedí tu cotización →</a>
+          </div>
+        </div>
+
+        <div class="p-8 xl:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-white flex flex-col justify-between lg:min-h-[420px] bg-[#ff6a00] text-black relative">
+          <div class="absolute top-0 right-0 bg-black text-[#ff6a00] mono text-xs uppercase font-bold px-3 py-1 tracking-widest">Recomendado</div>
+          <div>
+            <div class="flex items-baseline gap-3 mb-6">
+              <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">B</span>
+              <span class="mono text-xs uppercase ">Mantenimiento</span>
+            </div>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Que siga andando.</h3>
+            <ul class="space-y-3 text-sm leading-relaxed">
+              <li class="flex gap-3"><span>→</span><span>Revisión todos los meses</span></li>
+              <li class="flex gap-3"><span>→</span><span>Actualizaciones y copias de seguridad</span></li>
+              <li class="flex gap-3"><span>→</span><span>Aviso si algo se rompe o está por vencer</span></li>
+            </ul>
+          </div>
+          <div class="mt-10 pt-6 border-t border-black/30">
+            <a href="#contacto" class="block w-full bg-black text-[#ff6a00] text-center mono text-xs uppercase font-bold tracking-widest py-4 shadow-[4px_4px_0_#000] hover:bg-white hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all">Pedí tu cotización →</a>
+          </div>
+        </div>
+
+        <div class="p-8 xl:p-10 flex flex-col justify-between lg:min-h-[420px] ">
+
+          <div>
+            <div class="flex items-baseline gap-3 mb-6">
+              <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">C</span>
+              <span class="mono text-xs uppercase text-gray-400">Pedidos y presupuestos</span>
+            </div>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Que trabaje por vos.</h3>
+            <ul class="space-y-3 text-sm leading-relaxed">
+              <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Cotizador o lista de precios en tu web</span></li>
+              <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Pedidos que llegan completos</span></li>
+              <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Menos idas y vueltas por WhatsApp</span></li>
+            </ul>
+          </div>
+          <div class="mt-10 pt-6 border-t border-gray-700">
+            <a href="#contacto" class="block w-full bg-white text-black text-center mono text-xs uppercase font-bold tracking-widest py-4 shadow-[4px_4px_0_#ff6a00] hover:bg-[#ff6a00] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#ff6a00] transition-all">Pedí tu cotización →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="border-b-2 border-black p-6 md:p-12 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-4">
+        <div class="relative max-w-sm">
+          <div class="absolute inset-0 bg-black translate-x-2 translate-y-2"></div>
+          <div class="relative border-2 border-black bg-gray-200 aspect-[4/5] overflow-hidden">
+            <img src="./cris.jpg" alt="Cristian Hendel" width="800" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover grayscale contrast-110" onerror="this.style.display='none';">
+          </div>
+          <div class="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#ff6a00]"></div>
+          <div class="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#ff6a00]"></div>
+          <div class="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#ff6a00]"></div>
+          <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#ff6a00]"></div>
+        </div>
+        <p class="mono text-xs uppercase tracking-widest text-gray-600 mt-6 max-w-sm">
+          Finanzas · Tecnología · Buenos Aires
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 flex flex-col justify-center">
+        <div>
+        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Perfil</span>
+        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
+        <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight leading-none mb-8">
+          Te atiende<br>el que <span class="bg-[#ff6a00] text-black px-2 whitespace-nowrap">la arregla</span>.
+        </h2>
+        </div>
+        <div class="space-y-6 text-lg md:text-xl leading-snug">
+          <p>
+            Soy Cristian. Trabajo con sistemas y procesos en los que <strong>un error cuesta plata</strong>, y miro tu web igual: qué pasa cuando un cliente entra y algo no anda.
+          </p>
+          <p>
+            Te explico qué encontré <strong>sin palabras raras</strong> y decidís vos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto" class="p-6 md:p-12 md:py-32 bg-white flex flex-col items-center">
+    <div class="max-w-2xl w-full text-center mb-12">
+      <h2 class="text-4xl min-[375px]:text-5xl md:text-8xl font-black uppercase tracking-tight mb-4">Hablemos</h2>
+      <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Pasame tu web y te digo qué le veo.</p>
+    </div>
+
+    <a href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20que%20veas%20mi%20p%C3%A1gina." target="_blank" rel="noopener" class="group max-w-2xl w-full mb-8 bg-[#ff6a00] text-black border-2 border-black p-6 md:p-8 flex items-center justify-between gap-4 shadow-[6px_6px_0_#000] hover:bg-black hover:text-[#ff6a00] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#000] transition-all">
+      <div class="flex items-center gap-4">
+        <iconify-icon icon="lucide:message-circle" class="text-3xl md:text-4xl" aria-hidden="true"></iconify-icon>
+        <div class="text-left">
+          <div class="mono text-xs uppercase tracking-widest mb-1">Vía rápida</div>
+          <div class="text-2xl md:text-3xl font-black uppercase tracking-tight leading-none">Escribime por WhatsApp</div>
+        </div>
+      </div>
+      <span class="mono text-2xl md:text-3xl font-black group-hover:translate-x-1 transition-transform">→</span>
+    </a>
+
+    <div class="max-w-2xl w-full flex items-center gap-4 mb-8">
+      <div class="flex-1 h-[2px] bg-black"></div>
+      <span class="mono text-xs uppercase tracking-widest text-gray-600">o por email</span>
+      <div class="flex-1 h-[2px] bg-black"></div>
+    </div>
+
+    <div class="relative max-w-2xl w-full p-8 md:p-12 border border-black bg-white">
+
+      <!-- Success state -->
+      <div id="formSuccess" role="status" class="hidden text-center py-12">
+        <div class="inline-block bg-[#ff6a00] text-black px-3 py-1 mono text-xs uppercase tracking-widest mb-6">Mensaje recibido</div>
+        <h3 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-6">
+          Listo. Te respondo<br>en breve.
+        </h3>
+        <p class="text-base md:text-lg leading-snug max-w-md mx-auto mb-8">
+          Te llega un mail desde <strong>cristian@hendelsec.com</strong> con los próximos pasos. Si es urgente, escribime por WhatsApp.
+        </p>
+        <a href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escrib%C3%AD%20por%20el%20formulario%20pero%20es%20urgente." target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-black text-[#ff6a00] mono text-sm uppercase font-bold tracking-widest px-6 py-3 hover:bg-[#ff6a00] hover:text-black transition-colors border-2 border-black">
+          <iconify-icon icon="ri:whatsapp-fill" aria-hidden="true"></iconify-icon>
+          Escribir por WhatsApp
+        </a>
+      </div>
+
+      <!-- Error state -->
+      <div id="formError" role="alert" class="hidden text-center border-2 border-[#DC2626] bg-red-50 p-6 mb-6">
+        <p class="text-base font-bold mb-2">Algo salió mal.</p>
+        <p class="text-sm">No pudimos enviar tu mensaje. Probá de nuevo o escribime por WhatsApp.</p>
+      </div>
+
+      <form id="contactForm" action="https://formsubmit.co/cristian@hendelsec.com" method="POST" class="space-y-6">
+        <input type="hidden" name="_subject" value="Nuevo contacto WEBS desde hendelsec.com">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
+            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre Completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
+          </div>
+          <div class="space-y-2">
+            <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
+            <input id="f-empresa" type="text" name="empresa" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <label for="f-email" class="mono text-xs uppercase font-bold block">Email</label>
+          <input id="f-email" type="email" name="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
+        </div>
+        <div class="space-y-2">
+          <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
+          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="Cuál es tu web y qué le pasa..." class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors resize-none" required></textarea>
+        </div>
+        <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#ff6a00] hover:bg-[#ff6a00] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#ff6a00] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
+          <span class="btn-text">Quiero que la veas</span>
+          <span class="btn-loading hidden">Enviando...</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t-2 border-black p-6 md:p-12 md:flex justify-between items-end">
+    <div class="mb-8 md:mb-0">
+      <div class="text-4xl font-black uppercase tracking-tight">Hendel</div>
+      <div class="mono text-xs mt-2">Webs · Automatización · Riesgo digital © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
+    </div>
+    <div class="flex flex-col items-start md:items-end gap-6">
+      <div class="flex flex-col items-start md:items-end mono text-lg md:text-xl uppercase font-black tracking-tighter space-y-3">
+        <a href="./index.html" class="px-2 -mx-2 hover:bg-[#ff6a00] hover:text-black hover:line-through transition-colors">← Seguridad</a>
+        <a href="./automation.html" class="px-2 -mx-2 hover:bg-[#ff6a00] hover:text-black hover:line-through transition-colors">← Automatización</a>
+      </div>
+      <!-- Redes: botones cuadrados brutalist -->
+      <div class="flex gap-3">
+        <a href="https://www.linkedin.com/in/hendel96/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-11 h-11 bg-white text-black border-2 border-black flex items-center justify-center shadow-[4px_4px_0_#000] hover:bg-[#ff6a00] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all">
+          <iconify-icon icon="ri:linkedin-fill" class="text-xl" aria-hidden="true"></iconify-icon>
+        </a>
+        <a href="https://github.com/chendel00" target="_blank" rel="noopener" aria-label="GitHub" class="w-11 h-11 bg-white text-black border-2 border-black flex items-center justify-center shadow-[4px_4px_0_#000] hover:bg-[#ff6a00] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all">
+          <iconify-icon icon="ri:github-fill" class="text-xl" aria-hidden="true"></iconify-icon>
+        </a>
+        <a href="https://www.instagram.com/hendelsc_/" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 bg-white text-black border-2 border-black flex items-center justify-center shadow-[4px_4px_0_#000] hover:bg-[#ff6a00] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all">
+          <iconify-icon icon="ri:instagram-fill" class="text-xl" aria-hidden="true"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Floating WhatsApp button (orange) -->
+<a href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20que%20veas%20mi%20p%C3%A1gina." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp" class="floating-whatsapp fixed bottom-6 right-6 z-50 w-14 h-14 md:w-16 md:h-16 bg-[#ff6a00] border-2 border-black flex items-center justify-center shadow-[6px_6px_0_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#000]" style="transition: bottom 0.3s, transform 0.2s, box-shadow 0.2s, opacity 0.25s;">
+  <iconify-icon icon="ri:whatsapp-fill" class="text-2xl md:text-3xl text-black" aria-hidden="true"></iconify-icon>
+</a>
+
+<!-- Back to top -->
+<button type="button" id="backToTop" class="back-to-top" aria-label="Volver arriba">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<!-- Sticky mobile CTA -->
+<a href="#contacto" id="stickyMobileCTA" class="sticky-cta-mobile">
+  <span>Pedí tu cotización</span>
+  <span class="arrow">→</span>
+</a>
+
+<script>
+(function() {
+  var progressBar = document.getElementById('scrollProgress');
+  var backToTop = document.getElementById('backToTop');
+  var stickyCTA = document.getElementById('stickyMobileCTA');
+  var ticking = false;
+
+  function updateOnScroll() {
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var scrolled = window.pageYOffset;
+    var progress = docHeight > 0 ? (scrolled / docHeight) * 100 : 0;
+    if (progressBar) progressBar.style.width = progress + '%';
+    if (backToTop) {
+      if (scrolled > 600) backToTop.classList.add('visible');
+      else backToTop.classList.remove('visible');
+    }
+    if (stickyCTA && window.innerWidth < 768) {
+      var heroHeight = window.innerHeight * 0.85;
+      var nearContact = scrolled + window.innerHeight > docHeight * 0.85;
+      if (scrolled > heroHeight && !nearContact) {
+        stickyCTA.classList.add('visible');
+        document.body.classList.add('sticky-visible');
+      } else {
+        stickyCTA.classList.remove('visible');
+        document.body.classList.remove('sticky-visible');
+      }
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function() {
+    if (!ticking) { window.requestAnimationFrame(updateOnScroll); ticking = true; }
+  }, { passive: true });
+
+  if (backToTop) {
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ===== Ocultar WhatsApp flotante cuando el footer entra en viewport =====
+  var fab = document.querySelector('.floating-whatsapp');
+  var footerEl = document.querySelector('footer');
+  if (fab && footerEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries) {
+      fab.classList.toggle('fab-hidden', entries[0].isIntersecting);
+    }).observe(footerEl);
+  }
+
+  // Form AJAX
+  var form = document.getElementById('contactForm');
+  var formSuccess = document.getElementById('formSuccess');
+  var formError = document.getElementById('formError');
+  var submitBtn = document.getElementById('submitBtn');
+
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (formError) formError.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.btn-text').classList.add('hidden');
+      submitBtn.querySelector('.btn-loading').classList.remove('hidden');
+
+      var formData = new FormData(form);
+      var ajaxAction = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+
+      fetch(ajaxAction, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(response) {
+        if (!response.ok) throw new Error('Network error');
+        return response.json();
+      })
+      .then(function(data) {
+        form.classList.add('hidden');
+        if (formSuccess) {
+          formSuccess.classList.remove('hidden');
+          formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          formSuccess.setAttribute('tabindex', '-1');
+          formSuccess.focus({ preventScroll: true });
+        }
+      })
+      .catch(function(err) {
+        submitBtn.disabled = false;
+        submitBtn.querySelector('.btn-text').classList.remove('hidden');
+        submitBtn.querySelector('.btn-loading').classList.add('hidden');
+        if (formError) {
+          formError.classList.remove('hidden');
+          formError.setAttribute('tabindex', '-1');
+          formError.focus({ preventScroll: true });
+        }
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://hendelsec.com/automation">
 <meta name="theme-color" content="#000000">
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f8e602'/><path d='M7 6h6v7h6V6h6v20h-6v-8h-6v8H7z' fill='%23000000'/></svg>">
 
 <link rel="stylesheet" href="./styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,9 @@
     45%,55% { opacity: 0; }
   }
   .scanline { animation: flicker 3s linear infinite; }
+
+  /* Títulos: que las palabras no se peguen */
+  [class*="uppercase tracking-tight"] { word-spacing: 0.08em; }
 
   ::selection { background: #f8e602; color: #000; }
 
@@ -149,9 +152,10 @@
 
   <!-- HEADER -->
   <header class="border-b-2 border-black flex flex-col md:flex-row justify-between items-start md:items-center p-6 md:px-12 py-6 md:py-8 gap-4 md:gap-6">
-    <nav class="flex items-center gap-6 mono text-sm md:text-base uppercase font-black tracking-tighter">
+    <nav class="flex items-center gap-1 md:gap-6 mono text-sm md:text-base uppercase font-black tracking-tighter">
       <a href="./index.html" class="px-3 py-1 hover:bg-[#00f0ff] hover:text-black transition-colors">Seguridad</a>
       <span class="bg-[#f8e602] text-black px-3 py-1">Automatización</span>
+      <a href="./webs.html" class="px-3 py-1 hover:bg-[#00f0ff] hover:text-black transition-colors">Webs</a>
     </nav>
     <span class="bg-black text-white px-6 py-3 mono text-sm md:text-base uppercase font-bold tracking-widest whitespace-nowrap">Buenos Aires, AR</span>
   </header>
@@ -162,7 +166,7 @@
   <section class="border-b-2 border-black p-6 md:p-12 md:py-20 overflow-hidden relative">
     <div class="scanline absolute top-0 left-0 right-0 h-[3px] bg-[#f8e602]"></div>
     <div class="max-w-7xl mx-auto">
-      <h1 class="font-black leading-[0.9] uppercase tracking-tighter mb-8" style="font-size: clamp(2.4rem, 7.5vw, 5.5rem);">
+      <h1 class="font-black leading-[0.9] uppercase tracking-tight mb-8" style="font-size: clamp(2.4rem, 7.5vw, 5.5rem);">
         Lo que hoy<br>hacés a mano,<br>mañana <span class="bg-[#f8e602] text-black px-2">corre solo.</span>
       </h1>
 
@@ -176,9 +180,9 @@
         </div>
         <div class="flex items-baseline gap-1.5 px-4 py-2.5 border-r border-[#222]">
           <span id="hrs-counter" class="font-black text-[22px] leading-none" style="color:#00f0ff; font-family:'Archivo',sans-serif; min-width:26px;">0</span>
-          <span class="mono text-[9px] uppercase tracking-wide leading-snug" style="color:#aaa;">hrs/semana<br>ahorradas</span>
+          <span class="mono text-xs uppercase tracking-wide leading-snug" style="color:#aaa;">hrs/semana<br>ahorradas</span>
         </div>
-        <div class="flex items-center gap-2 px-4 py-2.5 mono text-[11px] uppercase tracking-widest text-white">
+        <div class="flex items-center gap-2 px-4 py-2.5 mono text-xs uppercase tracking-widest text-white">
           <span class="inline-block w-[7px] h-[7px] rounded-full pulse-dot" style="background:#00f0ff;"></span>
           disponible · BA
         </div>
@@ -215,7 +219,7 @@
       <div>
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Excel / Sheets</span>
         <div class="w-12 h-[2px] bg-[#f8e602] mb-4"></div>
-        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 leading-none">Lo que hacés en dos horas, en cinco minutos</h2>
+        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Lo que hacés en dos horas, en cinco minutos</h2>
         <p class="text-lg leading-snug mb-8">Planillas que se actualizan, validan y cruzan solas. Lo manual y repetitivo deja de comerte el día.</p>
       </div>
       <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
@@ -228,12 +232,12 @@
       <div>
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Conciliación</span>
         <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 leading-none">Matching automático de miles de registros</h2>
+        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Cruce automático de miles de registros</h2>
         <p class="text-lg leading-snug mb-8">Conciliación bancaria, cruces de datos, detección de discrepancias. Lo que un equipo tarda días, en una corrida.</p>
       </div>
       <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
         <span class="border-l-2 border-[#00f0ff] px-3 py-1">Python</span>
-        <span class="border-l-2 border-[#00f0ff] px-3 py-1">reconciliation</span>
+        <span class="border-l-2 border-[#00f0ff] px-3 py-1">conciliación</span>
       </div>
     </article>
 
@@ -241,13 +245,13 @@
       <div>
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">IA aplicada</span>
         <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 leading-none">Documentos no estructurados en datos usables</h2>
-        <p class="text-lg leading-snug mb-8">PDFs, mails, contratos, facturas: extracción inteligente con LLMs. La data que estaba enterrada, ahora consultable.</p>
+        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Documentos no estructurados en datos usables</h2>
+        <p class="text-lg leading-snug mb-8">PDFs, mails, contratos, facturas: la IA los lee y saca los datos. Lo que estaba enterrado, ahora se puede consultar.</p>
       </div>
       <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
         <span class="border-l-2 border-[#00f0ff] px-3 py-1">LLM APIs</span>
         <span class="border-l-2 border-[#00f0ff] px-3 py-1">OCR</span>
-        <span class="border-l-2 border-[#00f0ff] px-3 py-1">embeddings</span>
+        <span class="border-l-2 border-[#00f0ff] px-3 py-1">búsqueda</span>
       </div>
     </article>
 
@@ -255,8 +259,8 @@
       <div>
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Integraciones</span>
         <div class="w-12 h-[2px] bg-[#f8e602] mb-4"></div>
-        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 leading-none">Que tus sistemas se hablen entre sí</h2>
-        <p class="text-lg leading-snug mb-8">APIs, webhooks, automatizaciones entre tus herramientas. Data que fluye sin que nadie la copie y pegue.</p>
+        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Que tus sistemas se hablen entre sí</h2>
+        <p class="text-lg leading-snug mb-8">APIs, webhooks, automatizaciones entre tus herramientas. Los datos pasan solos, sin que nadie los copie y pegue.</p>
       </div>
       <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
         <span class="border-l-2 border-[#f8e602] px-3 py-1">REST</span>
@@ -269,31 +273,31 @@
 
   <!-- PERFIL -->
   <section class="border-b-2 border-black p-6 md:p-12 md:py-20 bg-white">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12">
 
-      <div class="md:col-span-5">
+      <div class="xl:col-span-5">
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Perfil</span>
         <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-        <h2 class="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-none">
+        <h2 class="text-4xl md:text-6xl 2xl:text-7xl font-black uppercase tracking-tight leading-none">
           Entiendo el<br>negocio, no<br>solo el <span class="bg-[#f8e602] text-black px-2">código</span>.
         </h2>
       </div>
 
-      <div class="md:col-span-7 flex flex-col justify-center">
+      <div class="xl:col-span-7 flex flex-col justify-center">
         <div class="space-y-6 text-lg md:text-xl leading-snug">
           <p>
-            Vengo de <strong>operations en banca de inversión</strong>. No automatizo desde afuera mirando un diagrama: viví el proceso manual, lo sufrí, y por eso sé exactamente dónde está el cuello de botella real.
+            Vengo de <strong>operaciones en banca de inversión</strong>. Viví el proceso manual y lo sufrí, y por eso sé dónde se traba de verdad.
           </p>
           <p>
-            En mi rol actual <strong>automaticé 1.650 horas anuales</strong> de trabajo manual con Python, SQL y Alteryx. No es teoría: es producción, con datos sensibles, en una de las instituciones financieras más grandes del mundo.
+            En mi rol actual <strong>automaticé 1.650 horas anuales</strong> de trabajo manual con Python, SQL y Alteryx. Es trabajo en producción, con datos sensibles, en una de las instituciones financieras más grandes del mundo.
           </p>
           <p>
-            Cuando automatizo un proceso, <strong>entiendo qué pasa si sale mal en el negocio</strong>, no solo si tira un error el script. Esa diferencia es lo que separa una automatización que aguanta de una que rompe en el primer caso borde.
+            Cuando automatizo un proceso, <strong>entiendo qué pasa en el negocio si sale mal</strong>. Eso separa a una automatización que aguanta de una que se rompe con el primer caso raro.
           </p>
         </div>
       </div>
 
-      <div class="md:col-span-5">
+      <div class="xl:col-span-5">
         <div class="relative max-w-sm">
           <div class="absolute inset-0 bg-black translate-x-2 translate-y-2"></div>
           <div class="relative border-2 border-black bg-gray-200 aspect-[4/5] overflow-hidden">
@@ -304,33 +308,33 @@
           <div class="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#00f0ff]"></div>
           <div class="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#00f0ff]"></div>
         </div>
-        <p class="mono text-[10px] uppercase tracking-widest text-gray-500 mt-6 max-w-sm">
+        <p class="mono text-xs uppercase tracking-widest text-gray-600 mt-6 max-w-sm">
           Finanzas · Tecnología · Buenos Aires
         </p>
       </div>
 
-      <div class="md:col-span-7 flex flex-col justify-center">
+      <div class="xl:col-span-7 flex flex-col justify-center">
 
         <div class="grid grid-cols-2 md:grid-cols-4 border-2 border-black">
-          <div class="p-4 md:p-6 border-r-2 border-black">
-            <div class="mono text-[10px] uppercase text-gray-500 mb-2">Automatizado</div>
-            <div class="text-3xl md:text-4xl font-black tracking-tighter leading-none">1.650h</div>
-            <div class="mono text-[10px] uppercase mt-1">/ año</div>
+          <div class="p-4 2xl:p-6 border-r-2 border-black">
+            <div class="mono text-xs uppercase text-gray-600 mb-2">Automatizado</div>
+            <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">1.650h</div>
+            <div class="mono text-xs uppercase mt-1">/ año</div>
           </div>
-          <div class="p-4 md:p-6 border-r-0 md:border-r-2 border-black">
-            <div class="mono text-[10px] uppercase text-gray-500 mb-2">Stack</div>
-            <div class="text-3xl md:text-4xl font-black tracking-tighter leading-none">Python</div>
-            <div class="mono text-[10px] uppercase mt-1">/ SQL · Alteryx</div>
+          <div class="p-4 2xl:p-6 border-r-0 md:border-r-2 border-black">
+            <div class="mono text-xs uppercase text-gray-600 mb-2">Herramientas</div>
+            <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">Python</div>
+            <div class="mono text-xs uppercase mt-1">/ SQL · Alteryx</div>
           </div>
-          <div class="p-4 md:p-6 border-t-2 md:border-t-0 border-r-2 border-black">
-            <div class="mono text-[10px] uppercase text-gray-500 mb-2">Dominio</div>
-            <div class="text-3xl md:text-4xl font-black tracking-tighter leading-none">Banca</div>
-            <div class="mono text-[10px] uppercase mt-1">/ inversión</div>
+          <div class="p-4 2xl:p-6 border-t-2 md:border-t-0 border-r-2 border-black">
+            <div class="mono text-xs uppercase text-gray-600 mb-2">Dominio</div>
+            <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">Banca</div>
+            <div class="mono text-xs uppercase mt-1">/ inversión</div>
           </div>
-          <div class="p-4 md:p-6 border-t-2 md:border-t-0 border-black">
-            <div class="mono text-[10px] uppercase text-gray-500 mb-2">Formación</div>
-            <div class="text-3xl md:text-4xl font-black tracking-tighter leading-none">M. Fin.</div>
-            <div class="mono text-[10px] uppercase mt-1">/ UCEMA</div>
+          <div class="p-4 2xl:p-6 border-t-2 md:border-t-0 border-black">
+            <div class="mono text-xs uppercase text-gray-600 mb-2">Formación</div>
+            <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">M. Fin.</div>
+            <div class="mono text-xs uppercase mt-1">/ UCEMA</div>
           </div>
         </div>
 
@@ -352,33 +356,33 @@
       <div class="mb-16">
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Proceso</span>
         <div class="w-12 h-[2px] bg-[#f8e602] mb-4"></div>
-        <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">Cómo<br>trabajamos.</h2>
+        <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Cómo<br>trabajamos.</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 border-2 border-black">
-        <div class="p-5 md:p-6 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-[10px] uppercase tracking-widest text-gray-500 mb-3">01</div>
+        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
+          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">01</div>
           <div class="w-8 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h3 class="text-lg md:text-xl font-black uppercase tracking-tighter leading-none mb-3">Mapeo del proceso</h3>
-          <p class="text-xs leading-snug">Entiendo tu flujo actual de punta a punta. Dónde se pierde tiempo, dónde hay error humano.</p>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Mapeo del proceso</h3>
+          <p class="text-sm leading-snug">Entiendo tu flujo actual de punta a punta. Dónde se pierde tiempo, dónde hay error humano.</p>
         </div>
-        <div class="p-5 md:p-6 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-[10px] uppercase tracking-widest text-gray-500 mb-3">02</div>
+        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
+          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">02</div>
           <div class="w-8 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h3 class="text-lg md:text-xl font-black uppercase tracking-tighter leading-none mb-3">Propuesta y precio</h3>
-          <p class="text-xs leading-snug">Te muestro qué se puede automatizar, cuánto tiempo te ahorra y cuánto cuesta. Sin sorpresas.</p>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Propuesta y precio</h3>
+          <p class="text-sm leading-snug">Te muestro qué se puede automatizar, cuánto tiempo te ahorra y cuánto cuesta. Sin sorpresas.</p>
         </div>
-        <div class="p-5 md:p-6 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-[10px] uppercase tracking-widest text-gray-500 mb-3">03</div>
+        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
+          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">03</div>
           <div class="w-8 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h3 class="text-lg md:text-xl font-black uppercase tracking-tighter leading-none mb-3">Build iterativo</h3>
-          <p class="text-xs leading-snug">Construyo y te muestro avances. Ajustamos sobre la marcha con tu feedback real.</p>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Lo armo y te muestro</h3>
+          <p class="text-sm leading-snug">Vas viendo avances y ajustamos sobre la marcha con lo que me decís.</p>
         </div>
-        <div class="p-5 md:p-6 bg-black text-white">
-          <div class="mono text-[10px] uppercase tracking-widest text-gray-400 mb-3">04</div>
+        <div class="p-5 bg-black text-white">
+          <div class="mono text-xs uppercase tracking-widest text-gray-400 mb-3">04</div>
           <div class="w-8 h-[2px] bg-[#f8e602] mb-4"></div>
-          <h3 class="text-lg md:text-xl font-black uppercase tracking-tighter leading-none mb-3">Entrega + docs</h3>
-          <p class="text-xs leading-snug">Te dejo el sistema andando, documentado y explicado. Para que no dependas de mí.</p>
+          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Entrega y manual</h3>
+          <p class="text-sm leading-snug">Te dejo el sistema andando, documentado y explicado. Para que no dependas de mí.</p>
         </div>
       </div>
     </div>
@@ -387,26 +391,26 @@
   <!-- PRICING -->
   <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-black text-white">
     <div class="max-w-7xl mx-auto">
-      <div class="md:flex md:justify-between md:items-end mb-16 gap-8">
+      <div class="lg:flex lg:justify-between lg:items-end mb-16 gap-8">
         <div>
-          <span class="mono text-sm uppercase bg-[#f8e602] text-black px-2 py-1 mb-8 inline-block">Pricing</span>
+          <span class="mono text-sm uppercase bg-[#f8e602] text-black px-2 py-1 mb-8 inline-block">Precios</span>
           <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">Tres formas<br>de trabajar<br>juntos.</h2>
+          <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Tres formas<br>de trabajar<br>juntos.</h2>
         </div>
-        <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 md:mt-0 leading-relaxed">
-          El precio se calcula sobre las horas que te ahorra, no sobre las horas que me lleva. Lo acordamos antes de empezar.
+        <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
+          El precio se calcula sobre las horas que te ahorra. Lo acordamos antes de empezar.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 border-2 border-white">
+      <div class="grid grid-cols-1 lg:grid-cols-3 border-2 border-white">
 
-        <div class="p-8 md:p-10 border-b-2 md:border-b-0 md:border-r-2 border-white flex flex-col justify-between min-h-[420px]">
+        <div class="p-8 xl:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-white flex flex-col justify-between lg:min-h-[420px]">
           <div>
             <div class="flex items-baseline gap-3 mb-6">
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">A</span>
               <span class="mono text-xs uppercase text-gray-400">Script puntual</span>
             </div>
-            <h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter mb-6 leading-none">Un proceso, una entrega.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Un proceso, una entrega.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
               <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Automatización de un flujo concreto</span></li>
               <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Código documentado y entregado</span></li>
@@ -418,14 +422,14 @@
           </div>
         </div>
 
-        <div class="p-8 md:p-10 border-b-2 md:border-b-0 md:border-r-2 border-white flex flex-col justify-between min-h-[420px] bg-[#f8e602] text-black relative">
-          <div class="absolute top-0 right-0 bg-black text-[#f8e602] mono text-[10px] uppercase font-bold px-3 py-1 tracking-widest">Recomendado</div>
+        <div class="p-8 xl:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-white flex flex-col justify-between lg:min-h-[420px] bg-[#f8e602] text-black relative">
+          <div class="absolute top-0 right-0 bg-black text-[#f8e602] mono text-xs uppercase font-bold px-3 py-1 tracking-widest">Recomendado</div>
           <div>
             <div class="flex items-baseline gap-3 mb-6">
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">B</span>
               <span class="mono text-xs uppercase">Sistema completo</span>
             </div>
-            <h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter mb-6 leading-none">Varios flujos conectados.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Varios flujos conectados.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
               <li class="flex gap-3"><span>→</span><span>Múltiples procesos automatizados</span></li>
               <li class="flex gap-3"><span>→</span><span>Documentación + soporte</span></li>
@@ -437,13 +441,13 @@
           </div>
         </div>
 
-        <div class="p-8 md:p-10 flex flex-col justify-between min-h-[420px]">
+        <div class="p-8 xl:p-10 flex flex-col justify-between lg:min-h-[420px]">
           <div>
             <div class="flex items-baseline gap-3 mb-6">
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">C</span>
               <span class="mono text-xs uppercase text-gray-400">Continua</span>
             </div>
-            <h3 class="text-2xl md:text-3xl font-black uppercase tracking-tighter mb-6 leading-none">Automatización mensual.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Automatización mensual.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
               <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Optimización continua de procesos</span></li>
               <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Mantenimiento e iteración</span></li>
@@ -461,8 +465,8 @@
 
   <!-- CONTACT -->
   <section id="contacto" class="p-6 md:p-12 md:py-32 bg-white flex flex-col items-center">
-    <div class="max-w-xl w-full text-center mb-12">
-      <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter mb-4">Hablemos</h2>
+    <div class="max-w-2xl w-full text-center mb-12">
+      <h2 class="text-4xl min-[375px]:text-5xl md:text-8xl font-black uppercase tracking-tight mb-4">Hablemos</h2>
       <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Te respondo a la brevedad. Todo bajo NDA.</p>
     </div>
 
@@ -470,8 +474,8 @@
       <div class="flex items-center gap-4">
         <iconify-icon icon="lucide:message-circle" class="text-3xl md:text-4xl" aria-hidden="true"></iconify-icon>
         <div class="text-left">
-          <div class="mono text-[10px] md:text-xs uppercase tracking-widest mb-1">Vía rápida</div>
-          <div class="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none">Escribime por WhatsApp</div>
+          <div class="mono text-xs uppercase tracking-widest mb-1">Vía rápida</div>
+          <div class="text-2xl md:text-3xl font-black uppercase tracking-tight leading-none">Escribime por WhatsApp</div>
         </div>
       </div>
       <span class="mono text-2xl md:text-3xl font-black group-hover:translate-x-1 transition-transform">→</span>
@@ -479,7 +483,7 @@
 
     <div class="max-w-2xl w-full flex items-center gap-4 mb-8">
       <div class="flex-1 h-[2px] bg-black"></div>
-      <span class="mono text-xs uppercase tracking-widest text-gray-500">o por email</span>
+      <span class="mono text-xs uppercase tracking-widest text-gray-600">o por email</span>
       <div class="flex-1 h-[2px] bg-black"></div>
     </div>
 
@@ -488,7 +492,7 @@
       <!-- Success state -->
       <div id="formSuccess" role="status" class="hidden text-center py-12">
         <div class="inline-block bg-[#f8e602] text-black px-3 py-1 mono text-xs uppercase tracking-widest mb-6">Mensaje recibido</div>
-        <h3 class="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none mb-6">
+        <h3 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-6">
           Listo. Te respondo<br>en breve.
         </h3>
         <p class="text-base md:text-lg leading-snug max-w-md mx-auto mb-8">
@@ -542,12 +546,13 @@
   <!-- FOOTER -->
   <footer class="border-t-2 border-black p-6 md:p-12 md:flex justify-between items-end">
     <div class="mb-8 md:mb-0">
-      <div class="text-4xl font-black uppercase tracking-tighter">Hendel</div>
+      <div class="text-4xl font-black uppercase tracking-tight">Hendel</div>
       <div class="mono text-xs mt-2">Riesgo digital · Automatización © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
     </div>
     <div class="flex flex-col items-start md:items-end gap-6">
       <div class="flex flex-col items-start md:items-end mono text-lg md:text-xl uppercase font-black tracking-tighter space-y-3">
         <a href="./index.html" class="px-2 -mx-2 hover:bg-[#00f0ff] hover:text-black hover:line-through transition-colors">← Seguridad</a>
+        <a href="./webs.html" class="px-2 -mx-2 hover:bg-[#00f0ff] hover:text-black hover:line-through transition-colors">Webs →</a>
       </div>
       <!-- Redes: botones cuadrados brutalist -->
       <div class="flex gap-3">
