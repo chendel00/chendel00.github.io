@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hendelsec.com/</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://hendelsec.com/automation</loc>
@@ -11,9 +11,5 @@
   <url>
     <loc>https://hendelsec.com/webs</loc>
     <lastmod>2026-12-27</lastmod>
-  </url>
-  <url>
-    <loc>https://hendelsec.com/caso-real</loc>
-    <lastmod>2026-06-10</lastmod>
   </url>
 </urlset>
