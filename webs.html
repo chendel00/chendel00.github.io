@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; base-uri 'self'; upgrade-insecure-requests">
 <title>Cristian Hendel: arreglo y mantenimiento de webs</title>
 <meta name="description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Si querés, después la reviso todos los meses. Buenos Aires, Argentina.">
 <meta name="robots" content="index, follow">
@@ -158,7 +158,7 @@
     <nav class="flex items-center gap-1 md:gap-6 mono text-sm md:text-base uppercase font-black tracking-tighter">
       <a href="./index.html" class="px-3 py-1 hover:bg-[#ff6a00] hover:text-black transition-colors">Seguridad</a>
       <a href="./automation.html" class="px-3 py-1 hover:bg-[#ff6a00] hover:text-black transition-colors">Automatización</a>
-      <span class="bg-[#ff6a00] text-black px-3 py-1">Webs</span>
+      <span aria-current="page" class="bg-[#ff6a00] text-black px-3 py-1">Webs</span>
     </nav>
     <span class="lugar">Buenos Aires, AR</span>
   </header>
@@ -190,7 +190,7 @@
       <!-- Ejemplo animado: el texto de la portada dice lo mismo -->
       <div class="demo" data-bucle="2900,2600,3000" data-paso="3">
         <div class="demo-pasos" aria-hidden="true"><span>Falla</span><span>Arreglada</span><span>Cuidada</span></div>
-        <div class="demo-barra" aria-hidden="true"><span>ejemplo<span class="solo-ancho"> · tu web</span></span><span class="demo-estado e1" style="--luz:#DC2626">no seguro</span><span class="demo-estado e2" style="--luz:#0FFF50">funcionando</span><span class="demo-estado e3" style="--luz:#0FFF50">revisada</span></div>
+        <div class="demo-barra"><span aria-hidden="true">ejemplo<span class="solo-ancho"> · tu web</span></span><span class="demo-estado e1" aria-hidden="true" style="--luz:#DC2626">no seguro</span><span class="demo-estado e2" aria-hidden="true" style="--luz:#0FFF50">funcionando</span><span class="demo-estado e3" aria-hidden="true" style="--luz:#0FFF50">revisada</span></div>
         <div aria-hidden="true">
         <div class="demo-carga"><i></i></div>
         <div class="demo-pantalla">
@@ -292,7 +292,7 @@
         <li><span class="pasos-num" aria-hidden="true">1</span><h3>Me la mandás</h3><p>Me pasás la dirección de tu web y me contás qué te gustaría que haga.</p></li>
         <li><span class="pasos-num" aria-hidden="true">2</span><h3>Precio cerrado</h3><p>Te digo qué tiene, qué conviene arreglar y cuánto sale. Antes de empezar.</p></li>
         <li><span class="pasos-num" aria-hidden="true">3</span><h3>La arreglo</h3><p>Primero hago una copia de lo que hay. Después lo ves funcionando en tu celular.</p></li>
-        <li><span class="pasos-num" aria-hidden="true">4</span><h3>La cuido</h3><p>Si querés, la reviso todos los meses. Si algo se rompe, te aviso yo.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">4</span><h3>La cuido</h3><p>Si querés, la reviso todos los meses. Si encuentro algo roto, te aviso.</p></li>
       </ol>
     </div>
   </section>
@@ -466,16 +466,16 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
           </div>
           <div class="space-y-2">
-            <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
-            <input id="f-empresa" type="text" name="empresa" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
+            <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa (opcional)</label>
+            <input id="f-empresa" type="text" name="empresa" autocomplete="organization" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors">
           </div>
         </div>
         <div class="space-y-2">
           <label for="f-email" class="mono text-xs uppercase font-bold block">Email</label>
-          <input id="f-email" type="email" name="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
+          <input id="f-email" type="email" name="email" autocomplete="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
@@ -487,6 +487,7 @@
           <span class="btn-loading hidden">Enviando...</span>
         </button>
       </form>
+      <p class="mt-8 text-center text-xs mono text-gray-600">No mandes contraseñas ni datos de clientes por acá. <a href="./privacidad.html" class="underline">Privacidad</a></p>
     </div>
   </section>
 

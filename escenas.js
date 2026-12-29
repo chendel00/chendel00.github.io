@@ -17,7 +17,10 @@
       cuadro.setAttribute('data-paso', paso);
       clientes.forEach(function (c, i) { c.classList.toggle('caido', i < paso - 1); });
       if (cuenta) cuenta.textContent = ('0' + (paso - 1)).slice(-2);
-      if (mano) mano.textContent = paso === tiempos.length ? 1 : 0;
+      if (mano) {
+        mano.textContent = paso === tiempos.length ? 1 : 0;
+        mano.nextElementSibling.textContent = paso === tiempos.length ? 'cargado' : 'cargados';
+      }
       if (solo) solo.textContent = paso - 1;
     }
     function seguir() {

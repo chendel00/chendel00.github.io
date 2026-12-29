@@ -245,8 +245,8 @@
 /* ---------- Seguridad ---------- */
 .lados { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid #000; background: #fff; }
 .lados > div + div { border-left: 2px solid #000; }
-.lados h4 { padding: 12px 14px; background: var(--papel); border-bottom: 2px solid #000; font: 700 13px/1.35 var(--mono); min-height: 3.7em; }
-.lados > div + div h4 { background: #000; color: #fff; }
+.lados h3 { padding: 12px 14px; background: var(--papel); border-bottom: 2px solid #000; font: 700 13px/1.35 var(--mono); min-height: 3.7em; }
+.lados > div + div h3 { background: #000; color: #fff; }
 .lados ul { list-style: none; margin: 0; padding: 0; }
 .lados li { padding: 11px 14px; min-height: 45px; border-bottom: 1px solid #d4d4d4; font: 14px/1.5 var(--mono); }
 .lados li:last-child { border-bottom: 0; }
@@ -455,7 +455,10 @@ body:has(.floating-whatsapp.fab-hidden) .back-to-top { opacity: 0; visibility: h
 .condiciones { font-size: 16px; line-height: 1.5; color: #e5e5e5; }
 .icono-wa { font-size: 20px; vertical-align: -5px; margin-left: 4px; }
 .demo-aviso .rotulo-aviso { margin-top: 12px; font: 700 14px/1.4 var(--mono); color: #000; }
-@media (max-width: 767px) { body.sticky-visible .floating-whatsapp { opacity: 0; visibility: hidden; pointer-events: none; } }
+/* En celular queda un solo acceso fijo: la barra de cotización */
+@media (max-width: 767px) { .floating-whatsapp { display: none; } }
+.contacto-lado > a:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+@media (max-width: 340px) { header nav > [class] { padding-inline: 8px; } }
 header nav a, .demo-pausa, footer .mono > a { position: relative; }
 header nav a::after, .demo-pausa::after, footer .mono > a::after { content: ''; position: absolute; }
 header nav a::after { inset: -8px 0; }

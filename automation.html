@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; base-uri 'self'; upgrade-insecure-requests">
 <title>Cristian Hendel: automatización</title>
 <meta name="description" content="Automatizo tareas que tu equipo hace a mano: planillas, facturas, pedidos y conciliaciones. Buenos Aires, Argentina.">
 <meta name="robots" content="index, follow">
@@ -156,7 +156,7 @@
   <header class="border-b-2 border-black flex flex-col md:flex-row justify-between items-start md:items-center p-6 md:px-12 py-6 md:py-8 gap-4 md:gap-6">
     <nav class="flex items-center gap-1 md:gap-6 mono text-sm md:text-base uppercase font-black tracking-tighter">
       <a href="./index.html" class="px-3 py-1 hover:bg-[#00f0ff] hover:text-black transition-colors">Seguridad</a>
-      <span class="bg-[#f8e602] text-black px-3 py-1">Automatización</span>
+      <span aria-current="page" class="bg-[#f8e602] text-black px-3 py-1">Automatización</span>
       <a href="./webs.html" class="px-3 py-1 hover:bg-[#00f0ff] hover:text-black transition-colors">Webs</a>
     </nav>
     <span class="lugar">Buenos Aires, AR</span>
@@ -511,16 +511,16 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
           </div>
           <div class="space-y-2">
-            <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
-            <input id="f-empresa" type="text" name="empresa" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
+            <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa (opcional)</label>
+            <input id="f-empresa" type="text" name="empresa" autocomplete="organization" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors">
           </div>
         </div>
         <div class="space-y-2">
           <label for="f-email" class="mono text-xs uppercase font-bold block">Email</label>
-          <input id="f-email" type="email" name="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
+          <input id="f-email" type="email" name="email" autocomplete="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
@@ -532,6 +532,7 @@
           <span class="btn-loading hidden">Enviando...</span>
         </button>
       </form>
+      <p class="mt-8 text-center text-xs mono text-gray-600">No mandes contraseñas ni datos de clientes por acá. <a href="./privacidad.html" class="underline">Privacidad</a></p>
     </div>
   </section>
 

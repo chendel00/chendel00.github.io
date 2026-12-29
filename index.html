@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; base-uri 'self'; upgrade-insecure-requests">
 <title>Cristian Hendel: seguridad, automatización y webs</title>
 <meta name="description" content="Busco fallas de seguridad en plataformas, automatizo tareas que se hacen a mano y arreglo webs que fallan. Buenos Aires, Argentina.">
 <meta name="robots" content="index, follow">
@@ -218,7 +218,7 @@
   <!-- HEADER -->
   <header class="border-b-2 border-black flex flex-col md:flex-row justify-between items-start md:items-center p-6 md:px-12 py-6 md:py-8 gap-4 md:gap-6">
     <nav class="flex items-center gap-1 md:gap-6 mono text-sm md:text-base uppercase font-black tracking-tighter">
-      <span class="bg-black text-white px-3 py-1">Seguridad</span>
+      <span aria-current="page" class="bg-black text-white px-3 py-1">Seguridad</span>
       <a href="./automation.html" class="px-3 py-1 hover:bg-[#0FFF50] hover:text-black transition-colors">Automatización</a>
       <a href="./webs.html" class="px-3 py-1 hover:bg-[#0FFF50] hover:text-black transition-colors">Webs</a>
     </nav>
@@ -293,8 +293,8 @@
           <p>La pantalla muestra dos datos, pero la API mandó seis. Quien mire lo que llega al navegador puede leer los otros cuatro.</p>
         </div>
         <div class="escena-dibujo" role="img" aria-label="Ejemplo: la pantalla muestra nombre y foto, pero la API manda también email, teléfono, documento y dirección.">
-          <div class="lados"><div><h4>Lo que muestra la pantalla</h4><ul><li>Nombre</li><li>Foto</li></ul></div>
-            <div><h4>Lo que manda la API</h4><ul><li>Nombre</li><li>Foto</li><li class="mal">Email</li><li class="mal">Teléfono</li><li class="mal">Documento</li><li class="mal">Dirección</li></ul></div></div>
+          <div class="lados"><div><h3>Lo que muestra la pantalla</h3><ul><li>Nombre</li><li>Foto</li></ul></div>
+            <div><h3>Lo que manda la API</h3><ul><li>Nombre</li><li>Foto</li><li class="mal">Email</li><li class="mal">Teléfono</li><li class="mal">Documento</li><li class="mal">Dirección</li></ul></div></div>
         </div>
       </div>
     </article>
@@ -576,16 +576,16 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors" required>
+            <input id="f-nombre" type="text" name="nombre" autocomplete="name" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors" required>
           </div>
           <div class="space-y-2">
-            <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
-            <input id="f-empresa" type="text" name="empresa" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors" required>
+            <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa (opcional)</label>
+            <input id="f-empresa" type="text" name="empresa" autocomplete="organization" placeholder="Nombre de empresa" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors">
           </div>
         </div>
         <div class="space-y-2">
           <label for="f-email" class="mono text-xs uppercase font-bold block">Email</label>
-          <input id="f-email" type="email" name="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors" required>
+          <input id="f-email" type="email" name="email" autocomplete="email" placeholder="email@empresa.com" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors" required>
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
@@ -597,7 +597,7 @@
           <span class="btn-loading hidden">Enviando...</span>
         </button>
       </form>
-      <p class="mt-8 text-center text-xs mono text-gray-600">No mandes contraseñas ni datos de clientes por acá.</p>
+      <p class="mt-8 text-center text-xs mono text-gray-600">No mandes contraseñas ni datos de clientes por acá. <a href="./privacidad.html" class="underline">Privacidad</a></p>
     </div>
   </section>
 
