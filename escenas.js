@@ -56,17 +56,55 @@
   });
 })();
 
-// Si alguien elige una opción (A, B o C), el WhatsApp de contacto ya la nombra.
+// La opción elegida (A, B o C) se ve en el contacto y viaja igual por los dos WhatsApp y el formulario.
 (function () {
-  var wa = document.querySelector('.contacto-lado a[href^="https://wa.me/"]');
-  if (!wa) return;
-  var base = wa.getAttribute('href');
-  document.querySelectorAll('section a[href="#contacto"]').forEach(function (boton) {
-    var letra = boton.parentElement.parentElement.querySelector('.text-6xl');
-    if (!letra || !letra.nextElementSibling) return;
+  var lado = document.querySelector('.contacto-lado'), form = document.getElementById('contactForm');
+  if (!lado || !form) return;
+  var enlaces = [lado.querySelector('a[href^="https://wa.me/"]'), document.querySelector('.floating-whatsapp')].filter(Boolean);
+  var bases = enlaces.map(function (a) { return a.getAttribute('href'); });
+
+  var campo = document.createElement('input');
+  campo.type = 'hidden';
+  campo.name = 'opcion';
+  campo.disabled = true;
+  form.appendChild(campo);
+
+  var aviso = document.createElement('div');
+  aviso.className = 'elegida';
+  aviso.setAttribute('role', 'status');
+  lado.insertBefore(aviso, lado.firstElementChild.nextSibling);
+
+  function elegir(opcion) {
+    campo.value = opcion;
+    campo.disabled = !opcion;
+    enlaces.forEach(function (a, i) {
+      a.setAttribute('href', bases[i] + (opcion ? encodeURIComponent(' Me interesa la opción ' + opcion + '.') : ''));
+    });
+    aviso.textContent = '';
+    if (!opcion) return;
+    var texto = document.createElement('p');
+    texto.textContent = 'Elegiste la opción ' + opcion;
+    var cambiar = document.createElement('a');
+    cambiar.href = '#opciones';
+    cambiar.textContent = 'Cambiar';
+    var quitar = document.createElement('button');
+    quitar.type = 'button';
+    quitar.textContent = 'Quitar';
+    quitar.addEventListener('click', function () {
+      elegir('');
+      if (enlaces[0]) enlaces[0].focus({ preventScroll: true });
+    });
+    aviso.append(texto, cambiar, quitar);
+  }
+
+  document.querySelectorAll('a[href="#contacto"]').forEach(function (boton) {
+    var seccion = boton.closest('section');
+    var letra = seccion && boton.parentElement.parentElement.querySelector('.text-6xl');
+    var nombre = letra && letra.nextElementSibling;
+    if (nombre) seccion.id = 'opciones';
+    // Desde una opción la guarda; desde un pedido general la borra.
     boton.addEventListener('click', function () {
-      var opcion = letra.textContent.trim() + ' (' + letra.nextElementSibling.textContent.trim() + ')';
-      wa.setAttribute('href', base + encodeURIComponent(' Me interesa la opción ' + opcion + '.'));
+      elegir(nombre ? letra.textContent.trim() + ' (' + nombre.textContent.trim() + ')' : '');
     });
   });
 })();

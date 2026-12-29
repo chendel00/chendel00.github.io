@@ -159,7 +159,7 @@
       <span class="bg-[#f8e602] text-black px-3 py-1">Automatización</span>
       <a href="./webs.html" class="px-3 py-1 hover:bg-[#00f0ff] hover:text-black transition-colors">Webs</a>
     </nav>
-    <span class="bg-black text-white px-6 py-3 mono text-sm md:text-base uppercase font-bold tracking-widest whitespace-nowrap">Buenos Aires, AR</span>
+    <span class="lugar">Buenos Aires, AR</span>
   </header>
 
   <main id="contenido" tabindex="-1">
@@ -196,7 +196,7 @@
         Miro cómo trabaja tu equipo, busco qué tarea les lleva más tiempo y la automatizo. Medimos cuánto tardaba antes y cuánto tarda después.
       </p>
       <div class="mt-10">
-        <a data-goatcounter-click="whatsapp-automatizacion" data-goatcounter-title="Clic en WhatsApp (automatizacion)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20automatizar%20un%20proceso." target="_blank" rel="noopener" class="hero-boton mono">Quiero automatizar esto <span aria-hidden="true">→</span></a>
+        <a data-goatcounter-click="whatsapp-automatizacion" data-goatcounter-title="Clic en WhatsApp (automatizacion)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20automatizar%20un%20proceso." target="_blank" rel="noopener" class="hero-boton mono">Quiero automatizar esto <iconify-icon icon="ri:whatsapp-fill" class="icono-wa" aria-hidden="true"></iconify-icon><span class="sr-only">(abre WhatsApp)</span></a>
       </div>
       </div>
       <!-- Ejemplo animado: el texto de la portada dice lo mismo -->
@@ -388,11 +388,11 @@
     <div class="max-w-7xl mx-auto">
       <div class="lg:flex lg:justify-between lg:items-end mb-16 gap-8">
         <div>
-          <span class="mono text-sm uppercase bg-[#f8e602] text-black px-2 py-1 mb-8 inline-block">Precios</span>
+          <span class="mono text-sm uppercase bg-[#f8e602] text-black px-2 py-1 mb-8 inline-block">Servicios</span>
           <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
           <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">Qué podés contratar.</h2>
         </div>
-        <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
+        <p class="condiciones max-w-sm mt-8 lg:mt-0">
           El precio se calcula sobre las horas que te ahorra. Lo acordamos antes de empezar.
         </p>
       </div>
@@ -524,7 +524,8 @@
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
-          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="¿Qué tarea querés dejar de hacer a mano?" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors resize-none" required></textarea>
+          <p id="f-mensaje-ayuda" class="ayuda">¿Qué tarea querés dejar de hacer a mano?</p>
+          <textarea id="f-mensaje" rows="4" name="mensaje" aria-describedby="f-mensaje-ayuda" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors resize-none" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#f8e602] hover:bg-[#f8e602] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#f8e602] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
           <span class="btn-text">Quiero automatizar esto</span>
@@ -697,7 +698,7 @@
         var rescate = document.getElementById('formRescate');
         if (rescate) {
           var dato = function(k) { return String(formData.get(k) || '').trim(); };
-          var texto = 'Hola Cristian, soy ' + dato('nombre') + (dato('empresa') ? ', de ' + dato('empresa') : '') + '. ' + dato('mensaje');
+          var texto = 'Hola Cristian, soy ' + dato('nombre') + (dato('empresa') ? ', de ' + dato('empresa') : '') + '. ' + (dato('opcion') ? 'Me interesa la opción ' + dato('opcion') + '. ' : '') + dato('mensaje');
           rescate.href = 'https://wa.me/5491121615212?text=' + encodeURIComponent(texto.slice(0, 1500));
         }
         submitBtn.disabled = false;

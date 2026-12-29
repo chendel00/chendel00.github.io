@@ -222,7 +222,7 @@
       <a href="./automation.html" class="px-3 py-1 hover:bg-[#0FFF50] hover:text-black transition-colors">Automatización</a>
       <a href="./webs.html" class="px-3 py-1 hover:bg-[#0FFF50] hover:text-black transition-colors">Webs</a>
     </nav>
-    <span class="bg-black text-white px-6 py-3 mono text-sm md:text-base uppercase font-bold tracking-widest whitespace-nowrap">Buenos Aires, AR</span>
+    <span class="lugar">Buenos Aires, AR</span>
   </header>
 
   <main id="contenido" tabindex="-1">
@@ -298,21 +298,16 @@
         </div>
       </div>
     </article>
-    <article id="clientes" class="escena">
-      <div class="escena-caja">
+    <article id="clientes" class="escena franja">
+      <div class="escena-caja" data-bucle="900,190,190,190,190,190,190,190,190,190,190,190,900" data-veces="1" data-paso="13">
         <div class="escena-texto">
           <div class="escena-num"><span aria-hidden="true">03</span>Plataformas SaaS</div>
-          <h2 class="escena-titulo">Una falla expone a todos tus clientes a la vez</h2>
+          <h2 class="escena-titulo">Una falla puede exponer a todos tus clientes</h2>
           <p>Si todos tus clientes usan el mismo sistema, una sola falla puede alcanzarlos a todos. Después hay que avisarles uno por uno.</p>
           <p class="claves">Multi-tenant</p>
         </div>
-        <div class="escena-dibujo" role="img" aria-label="Ejemplo: una sola falla alcanza de a uno a los doce clientes de la plataforma.">
-          <div class="alarma" data-bucle="900,190,190,190,190,190,190,190,190,190,190,190,900" data-veces="1" data-paso="13">
-            <div class="alarma-cabeza"><b>Una falla</b></div>
-            <div class="panal"><span class="caido"><small>Cliente</small><b>A</b></span><span class="caido"><small>Cliente</small><b>B</b></span><span class="caido"><small>Cliente</small><b>C</b></span><span class="caido"><small>Cliente</small><b>D</b></span><span class="caido"><small>Cliente</small><b>E</b></span><span class="caido"><small>Cliente</small><b>F</b></span><span class="caido"><small>Cliente</small><b>G</b></span><span class="caido"><small>Cliente</small><b>H</b></span><span class="caido"><small>Cliente</small><b>I</b></span><span class="caido"><small>Cliente</small><b>J</b></span><span class="caido"><small>Cliente</small><b>K</b></span><span class="caido"><small>Cliente</small><b>L</b></span></div>
-            <div class="alarma-pie"><span>Clientes<br>expuestos</span><b><i data-cuenta>12</i>/12</b></div>
-          </div>
-        </div>
+        <div class="panal" role="img" aria-label="Ejemplo: una sola falla alcanza de a uno a los doce clientes de la plataforma."><span class="caido"><small>Cliente</small><b>A</b></span><span class="caido"><small>Cliente</small><b>B</b></span><span class="caido"><small>Cliente</small><b>C</b></span><span class="caido"><small>Cliente</small><b>D</b></span><span class="caido"><small>Cliente</small><b>E</b></span><span class="caido"><small>Cliente</small><b>F</b></span><span class="caido"><small>Cliente</small><b>G</b></span><span class="caido"><small>Cliente</small><b>H</b></span><span class="caido"><small>Cliente</small><b>I</b></span><span class="caido"><small>Cliente</small><b>J</b></span><span class="caido"><small>Cliente</small><b>K</b></span><span class="caido"><small>Cliente</small><b>L</b></span></div>
+        <div class="franja-cuenta" aria-hidden="true"><b><i data-cuenta>12</i>/12</b><span>clientes<br>expuestos</span></div>
       </div>
     </article>
     <article id="divulgacion" class="escena ancha">
@@ -322,8 +317,8 @@
           <h2 class="escena-titulo">Te enterás vos primero</h2>
           <p>Si encuentro algo, te aviso en privado y lo coordino con tu equipo técnico. La confidencialidad y los plazos quedan por escrito.</p>
         </div>
-        <div class="escena-dibujo" role="img" aria-label="Cuatro pasos: la encuentro, te aviso solo a vos, tu equipo o yo la corregimos, y verifico que cerró.">
-          <div class="cadena"><div><small>1</small><b>La encuentro</b></div><div><small>2</small><b>Te aviso solo a vos</b></div><div><small>3</small><b>Tu equipo o yo la corregimos</b></div><div><small>4</small><b>Verifico que cerró</b></div></div>
+        <div class="escena-dibujo" role="img" aria-label="Cuatro pasos: la encuentro, te aviso solo a vos, tu equipo o yo la corregimos y, con la opción C, verifico que cerró.">
+          <div class="cadena"><div><small>1</small><b>La encuentro</b></div><div><small>2</small><b>Te aviso solo a vos</b></div><div><small>3</small><b>Tu equipo o yo la corregimos</b></div><div><small>4 · Opción C</small><b>Verifico que cerró</b></div></div>
         </div>
       </div>
     </article>
@@ -442,13 +437,13 @@
       <!-- Header -->
       <div class="lg:flex lg:justify-between lg:items-end mb-16 gap-8">
         <div>
-          <span class="mono text-sm uppercase bg-white text-black px-2 py-1 mb-8 inline-block">Precios</span>
+          <span class="mono text-sm uppercase bg-white text-black px-2 py-1 mb-8 inline-block">Servicios</span>
           <div class="w-12 h-[2px] bg-[#0FFF50] mb-4"></div>
           <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">
             Qué podés contratar.
           </h2>
         </div>
-        <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
+        <p class="condiciones max-w-sm mt-8 lg:mt-0">
           No cobro por hora. El precio de cada gravedad queda escrito antes de empezar y después no cambia.
         </p>
       </div>
@@ -517,7 +512,7 @@
       </div>
 
       <!-- Footnote -->
-      <p class="mono text-xs uppercase tracking-widest text-gray-300 mt-8 text-center md:text-left">
+      <p class="condiciones mt-8">
         Pagos en cuotas. Primer 50% contra entrega del reporte.
       </p>
 
@@ -594,7 +589,8 @@
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
-          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="¿Qué hace tu plataforma y qué te preocupa?" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors resize-none" required></textarea>
+          <p id="f-mensaje-ayuda" class="ayuda">¿Qué hace tu plataforma y qué te preocupa?</p>
+          <textarea id="f-mensaje" rows="4" name="mensaje" aria-describedby="f-mensaje-ayuda" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors resize-none" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#0FFF50] hover:bg-[#0FFF50] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0FFF50] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
           <span class="btn-text">Pedí tu cotización</span>
@@ -791,7 +787,7 @@
         var rescate = document.getElementById('formRescate');
         if (rescate) {
           var dato = function(k) { return String(formData.get(k) || '').trim(); };
-          var texto = 'Hola Cristian, soy ' + dato('nombre') + (dato('empresa') ? ', de ' + dato('empresa') : '') + '. ' + dato('mensaje');
+          var texto = 'Hola Cristian, soy ' + dato('nombre') + (dato('empresa') ? ', de ' + dato('empresa') : '') + '. ' + (dato('opcion') ? 'Me interesa la opción ' + dato('opcion') + '. ' : '') + dato('mensaje');
           rescate.href = 'https://wa.me/5491121615212?text=' + encodeURIComponent(texto.slice(0, 1500));
         }
         // Error: restore button, show error

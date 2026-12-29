@@ -160,7 +160,7 @@
       <a href="./automation.html" class="px-3 py-1 hover:bg-[#ff6a00] hover:text-black transition-colors">Automatización</a>
       <span class="bg-[#ff6a00] text-black px-3 py-1">Webs</span>
     </nav>
-    <span class="bg-black text-white px-6 py-3 mono text-sm md:text-base uppercase font-bold tracking-widest whitespace-nowrap">Buenos Aires, AR</span>
+    <span class="lugar">Buenos Aires, AR</span>
   </header>
 
   <main id="contenido" tabindex="-1">
@@ -182,7 +182,7 @@
 
       <div class="mt-10">
         <a data-goatcounter-click="whatsapp-webs" data-goatcounter-title="Clic en WhatsApp (webs)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20que%20veas%20mi%20p%C3%A1gina." target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-black text-[#ff6a00] border-2 border-black px-8 py-5 mono uppercase font-bold tracking-widest text-sm md:text-base shadow-[6px_6px_0_#ff6a00] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#ff6a00] transition-all">
-          Mandame tu web <span aria-hidden="true">→</span>
+          Mandame tu web <iconify-icon icon="ri:whatsapp-fill" class="icono-wa" aria-hidden="true"></iconify-icon><span class="sr-only">(abre WhatsApp)</span>
         </a>
         <p class="sin-claves">Alcanza con el enlace. No necesito tus claves.</p>
       </div>
@@ -196,9 +196,9 @@
         <div class="demo-pantalla">
           <div class="demo-vista demo-aviso v1">
             <svg width="44" height="40" viewBox="0 0 44 40" fill="none"><path d="M22 3L41.5 37H2.5L22 3Z" stroke="#DC2626" stroke-width="4"/><path d="M22 15V25M22 29V33" stroke="#DC2626" stroke-width="4"/></svg>
+            <span class="rotulo-aviso">Tu cliente ve este aviso</span>
             <b>La conexión no es privada</b>
             <span>Este sitio podría no ser seguro.</span>
-            <span class="boton-falso" style="margin-top:18px">Volver atrás</span>
           </div>
           <div class="demo-vista tienda v2 v3">
             <div class="tienda-cabeza">Tu negocio<i></i></div>
@@ -306,7 +306,7 @@
           <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
           <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">Qué podés contratar.</h2>
         </div>
-        <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
+        <p class="condiciones max-w-sm mt-8 lg:mt-0">
           El precio lo acordamos por escrito antes de empezar. El arreglo y el mantenimiento se contratan por separado.
         </p>
       </div>
@@ -479,7 +479,8 @@
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
-          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="¿Cuál es tu web y qué le pasa?" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors resize-none" required></textarea>
+          <p id="f-mensaje-ayuda" class="ayuda">¿Cuál es tu web y qué le pasa?</p>
+          <textarea id="f-mensaje" rows="4" name="mensaje" aria-describedby="f-mensaje-ayuda" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors resize-none" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#ff6a00] hover:bg-[#ff6a00] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#ff6a00] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
           <span class="btn-text">Quiero que la veas</span>
@@ -652,7 +653,7 @@
         var rescate = document.getElementById('formRescate');
         if (rescate) {
           var dato = function(k) { return String(formData.get(k) || '').trim(); };
-          var texto = 'Hola Cristian, soy ' + dato('nombre') + (dato('empresa') ? ', de ' + dato('empresa') : '') + '. ' + dato('mensaje');
+          var texto = 'Hola Cristian, soy ' + dato('nombre') + (dato('empresa') ? ', de ' + dato('empresa') : '') + '. ' + (dato('opcion') ? 'Me interesa la opción ' + dato('opcion') + '. ' : '') + dato('mensaje');
           rescate.href = 'https://wa.me/5491121615212?text=' + encodeURIComponent(texto.slice(0, 1500));
         }
         submitBtn.disabled = false;
