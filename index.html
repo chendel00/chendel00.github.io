@@ -570,7 +570,8 @@
       <!-- Error state (hidden by default) -->
       <div id="formError" role="alert" class="hidden text-center py-8 border-2 border-[#DC2626] bg-red-50 p-6 mb-6">
         <p class="text-base font-bold mb-2">No pude confirmar el envío.</p>
-        <p class="text-sm mb-4">Probá de nuevo o escribime por WhatsApp.</p>
+        <p class="text-sm">Mandámelo por WhatsApp. Ya va con lo que escribiste.</p>
+        <a id="formRescate" class="rescate" data-goatcounter-click="whatsapp-rescate" data-goatcounter-title="Clic en WhatsApp (falló el formulario)" href="https://wa.me/5491121615212" target="_blank" rel="noopener">Mandar por WhatsApp →</a>
       </div>
 
       <form id="contactForm" action="https://formsubmit.co/cristian@hendelsec.com" method="POST" class="space-y-6">
@@ -756,8 +757,13 @@
       // FormSubmit AJAX endpoint
       var ajaxAction = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
+      // Si el servicio de correo no contesta en 20 segundos, se ofrece WhatsApp
+      var corte = new AbortController();
+      var reloj = setTimeout(function() { corte.abort(); }, 20000);
+
       fetch(ajaxAction, {
         method: 'POST',
+        signal: corte.signal,
         body: formData,
         headers: { 'Accept': 'application/json' }
       })
@@ -768,6 +774,7 @@
       .then(function(data) {
         // Solo se da por enviado si FormSubmit lo confirma
         if (!data || String(data.success) !== 'true') throw new Error(data.message || 'No enviado');
+        clearTimeout(reloj);
         medir('enviado');
         form.classList.add('hidden');
         if (formSuccess) {
@@ -780,7 +787,14 @@
         }
       })
       .catch(function(err) {
+        clearTimeout(reloj);
         medir('fallo');
+        var rescate = document.getElementById('formRescate');
+        if (rescate) {
+          var dato = function(k) { return String(formData.get(k) || '').trim(); };
+          var texto = 'Hola Cristian, soy ' + dato('nombre') + (dato('empresa') ? ', de ' + dato('empresa') : '') + '. ' + dato('mensaje');
+          rescate.href = 'https://wa.me/5491121615212?text=' + encodeURIComponent(texto.slice(0, 1500));
+        }
         // Error: restore button, show error
         submitBtn.disabled = false;
         submitBtn.querySelector('.btn-text').classList.remove('hidden');
