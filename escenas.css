@@ -464,3 +464,9 @@ header nav a::after, .demo-pausa::after, footer .mono > a::after { content: ''; 
 header nav a::after { inset: -8px 0; }
 .demo-pausa::after { inset: -10px; }
 footer .mono > a::after { inset: -6px 0; }
+
+/* Informe de ejemplo, junto a las opciones de Seguridad */
+.ver-informe { display: inline-block; padding: 10px 0; margin-top: 8px; line-height: 1.4; font-size: 17px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.ver-informe span { display: inline-block; font-size: 14px; font-weight: 400; color: #e5e5e5; }
+.ver-informe:hover { color: var(--acento); }
+.ver-informe:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
