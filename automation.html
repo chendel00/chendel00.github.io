@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>Cristian Hendel — Automatización</title>
-<meta name="description" content="Analizo cómo trabaja tu equipo, identifico lo que les roba horas y lo automatizo. Resultados medibles desde el primer mes. Buenos Aires, Argentina.">
+<title>Cristian Hendel: automatización</title>
+<meta name="description" content="Automatizo tareas que tu equipo hace a mano: planillas, facturas, pedidos y conciliaciones. Buenos Aires, Argentina.">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cristian Hendel — Automatización de procesos">
-<meta property="og:description" content="Convierto procesos manuales en código. Python, IA, pipelines de datos.">
+<meta property="og:title" content="Cristian Hendel: automatización">
+<meta property="og:description" content="Automatizo tareas que tu equipo hace a mano: planillas, facturas, pedidos y conciliaciones. Buenos Aires, Argentina.">
 <meta property="og:url" content="https://hendelsec.com/automation">
 <meta property="og:image" content="https://hendelsec.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hendelsec.com/og-image.png">
-<meta name="twitter:title" content="Cristian Hendel — Automatización">
-<meta name="twitter:description" content="Convierto procesos manuales en código.">
+<meta name="twitter:title" content="Cristian Hendel: automatización">
+<meta name="twitter:description" content="Automatizo tareas que tu equipo hace a mano: planillas, facturas, pedidos y conciliaciones. Buenos Aires, Argentina.">
 
 <link rel="canonical" href="https://hendelsec.com/automation">
 <meta name="theme-color" content="#000000">
@@ -30,11 +30,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f8e602'/><path d='M7 6h6v7h6V6h6v20h-6v-8h-6v8H7z' fill='%23000000'/></svg>">
 
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./escenas.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" integrity="sha384-ZBvlAMcOinSpqbKp+h0PpJxrDWCO8veRjvEhIc+Wg2Um8ZUKrbyNtJChA7FhNtCF" crossorigin="anonymous" defer></script>
 <style>
+  :root { --acento: #f8e602; --acento-2: #00f0ff; }
   :root {
     --yellow: #f8e602;
     --cyan: #00f0ff;
@@ -163,11 +165,13 @@
   <main id="contenido" tabindex="-1">
 
   <!-- HERO -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-20 overflow-hidden relative">
+  <section class="border-b-2 border-black seccion overflow-hidden relative">
     <div class="scanline absolute top-0 left-0 right-0 h-[3px] bg-[#f8e602]"></div>
-    <div class="max-w-7xl mx-auto">
-      <h1 class="font-black leading-[0.9] uppercase tracking-tight mb-8" style="font-size: clamp(2.4rem, 7.5vw, 5.5rem);">
-        Lo que hoy<br>hacés a mano,<br>mañana <span class="bg-[#f8e602] text-black px-2">corre solo.</span>
+    <div class="max-w-7xl mx-auto hero-grid">
+      <div>
+      <p class="firma mono">Cristian Hendel · HendelSec</p>
+      <h1 class="font-black leading-[0.9] uppercase tracking-tight mb-8" style="font-size: min(5.5rem, max(7.5vw, min(2.4rem, 10vw))); line-height: 1;">
+        Lo que hoy<br>hacés a mano,<br>mañana<br><span class="bg-[#f8e602] text-black px-2">corre solo.</span>
       </h1>
 
       <!-- Badge: horas ahorradas + disponible -->
@@ -179,8 +183,8 @@
           </svg>
         </div>
         <div class="flex items-baseline gap-1.5 px-4 py-2.5 border-r border-[#222]">
-          <span id="hrs-counter" class="font-black text-[22px] leading-none" style="color:#00f0ff; font-family:'Archivo',sans-serif; min-width:26px;">0</span>
-          <span class="mono text-xs uppercase tracking-wide leading-snug" style="color:#aaa;">hrs/semana<br>ahorradas</span>
+          <span id="hrs-counter" class="font-black text-[22px] leading-none" style="color:#00f0ff; font-family:'Archivo',sans-serif; min-width:26px;">12</span>
+          <span class="mono text-xs uppercase tracking-wide leading-snug" style="color:#aaa;">hrs/sem. menos<br>(ejemplo)</span>
         </div>
         <div class="flex items-center gap-2 px-4 py-2.5 mono text-xs uppercase tracking-widest text-white">
           <span class="inline-block w-[7px] h-[7px] rounded-full pulse-dot" style="background:#00f0ff;"></span>
@@ -189,8 +193,25 @@
       </div>
 
       <p class="text-xl md:text-2xl max-w-2xl font-bold leading-snug">
-        Analizo cómo trabaja tu equipo, identifico lo que les roba horas y lo automatizo. Resultados medibles desde el primer mes.
+        Miro cómo trabaja tu equipo, busco qué tarea les lleva más tiempo y la automatizo. Medimos cuánto tardaba antes y cuánto tarda después.
       </p>
+      <div class="mt-10">
+        <a data-goatcounter-click="whatsapp-automatizacion" data-goatcounter-title="Clic en WhatsApp (automatizacion)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20automatizar%20un%20proceso." target="_blank" rel="noopener" class="hero-boton mono">Quiero automatizar esto <span aria-hidden="true">→</span></a>
+      </div>
+      </div>
+      <!-- Ejemplo animado: el texto de la portada dice lo mismo -->
+      <div class="demo carriles" data-bucle="800,750,750,750,750,750,750,750,2600" data-paso="9">
+        <div class="demo-barra"><span aria-hidden="true">ejemplo<span class="solo-ancho"> · cargar pedidos</span></span></div>
+        <div role="img" aria-label="Ejemplo: en el mismo rato, a mano se carga un pedido y automatizado se cargan ocho.">
+          <div class="carril mano"><div class="carril-nombre">Hoy, a mano</div>
+            <div class="carril-via"><div class="arrastre"><span>Pedido</span><svg viewBox="0 0 24 30"><path d="M2 2V24L8 18.5L12 28L16.5 26L12.5 16.8H21Z" fill="#000" stroke="#fff" stroke-width="2"/></svg></div></div>
+            <div class="carril-cuenta"><b data-mano>1</b><small>cargado</small></div></div>
+          <div class="carril solo"><div class="carril-nombre">Mañana, solo</div>
+            <div class="carril-via"><div class="cinta"><span>Pedido</span><span>Pedido</span><span>Pedido</span><span>Pedido</span><span>Pedido</span><span>Pedido</span><span>Pedido</span><span>Pedido</span><span>Pedido</span></div></div>
+            <div class="carril-cuenta"><b data-solo>8</b><small>cargados</small></div></div>
+          <div class="remate"><span class="fijo">En el mismo rato, ocho pedidos.</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -212,92 +233,72 @@
     })();
   </script>
 
-  <!-- USE CASES (4 quadrants) -->
-  <section class="grid grid-cols-1 md:grid-cols-2 border-b-2 border-black">
-
-    <article class="p-6 md:p-12 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Excel / Sheets</span>
-        <div class="w-12 h-[2px] bg-[#f8e602] mb-4"></div>
-        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Lo que hacés en dos horas, en cinco minutos</h2>
-        <p class="text-lg leading-snug mb-8">Planillas que se actualizan, validan y cruzan solas. Lo manual y repetitivo deja de comerte el día.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border-l-2 border-[#f8e602] px-3 py-1">pandas</span>
-        <span class="border-l-2 border-[#f8e602] px-3 py-1">openpyxl</span>
-      </div>
-    </article>
-
-    <article class="p-6 md:p-12 border-b-2 md:border-b-0 border-black flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Conciliación</span>
-        <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Cruce automático de miles de registros</h2>
-        <p class="text-lg leading-snug mb-8">Conciliación bancaria, cruces de datos, detección de discrepancias. Lo que un equipo tarda días, en una corrida.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border-l-2 border-[#00f0ff] px-3 py-1">Python</span>
-        <span class="border-l-2 border-[#00f0ff] px-3 py-1">conciliación</span>
+  <!-- ESCENAS -->
+  <section class="escenas">
+    <article id="planillas" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">01</span>Excel / Sheets</div>
+          <h2 class="escena-titulo">Lo que hacés en dos horas, en cinco minutos</h2>
+          <p>La planilla se actualiza sola, cruza los datos y te marca lo que no coincide.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: una tarea de dos horas a mano comparada con cinco minutos automatizada.">
+          <div class="tiempos">
+            <div class="tiempo"><b>A mano <span>2 h</span></b><i style="--parte:100%"></i></div>
+            <div class="tiempo solo"><b>Solo <span>5 min</span></b><i style="--parte:4.17%"></i></div>
+          </div>
+        </div>
       </div>
     </article>
-
-    <article class="p-6 md:p-12 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">IA aplicada</span>
-        <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Documentos no estructurados en datos usables</h2>
-        <p class="text-lg leading-snug mb-8">PDFs, mails, contratos, facturas: la IA los lee y saca los datos. Lo que estaba enterrado, ahora se puede consultar.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border-l-2 border-[#00f0ff] px-3 py-1">LLM APIs</span>
-        <span class="border-l-2 border-[#00f0ff] px-3 py-1">OCR</span>
-        <span class="border-l-2 border-[#00f0ff] px-3 py-1">búsqueda</span>
-      </div>
-    </article>
-
-    <article class="p-6 md:p-12 flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Integraciones</span>
-        <div class="w-12 h-[2px] bg-[#f8e602] mb-4"></div>
-        <h2 class="text-2xl min-[375px]:text-3xl md:text-2xl lg:text-4xl xl:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Que tus sistemas se hablen entre sí</h2>
-        <p class="text-lg leading-snug mb-8">APIs, webhooks, automatizaciones entre tus herramientas. Los datos pasan solos, sin que nadie los copie y pegue.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border-l-2 border-[#f8e602] px-3 py-1">REST</span>
-        <span class="border-l-2 border-[#f8e602] px-3 py-1">webhooks</span>
-        <span class="border-l-2 border-[#f8e602] px-3 py-1">Alteryx</span>
+    <article id="conciliacion" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">02</span>Conciliación</div>
+          <h2 class="escena-titulo">Tus ventas contra lo que entró, fila por fila</h2>
+          <p>Compara cada venta con su cobro y te marca las diferencias. Vos revisás solo esas.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: dos columnas de importes que coinciden, salvo uno de 31.900 pesos contra 13.900, marcado para revisar.">
+          <div class="cruce"><b>Tus ventas</b><b>Lo que entró</b>
+            <span>$ 48.000</span><span class="bien">$ 48.000 ✓</span><span>$ 12.500</span><span class="bien">$ 12.500 ✓</span>
+            <span>$ 31.900</span><span class="mal">$ 13.900 !</span><span>$ 7.200</span><span class="bien">$ 7.200 ✓</span></div>
+          <div class="cruce-pie"><span style="--c:var(--acento-2)">Coincide</span><span style="--c:var(--rojo)">Para revisar</span></div>
+        </div>
       </div>
     </article>
-
+    <article id="documentos" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">03</span>IA aplicada</div>
+          <h2 class="escena-titulo">De una factura en PDF a una fila en tu planilla</h2>
+          <p>La IA lee facturas, mails y contratos, y anota la fecha, el total o el dato que necesites buscar después.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: de una factura se sacan solos la fecha y el total.">
+          <div class="pase angosto">
+            <div class="papel-doc"><b>Factura</b><i style="width:80%"></i><mark>12/11/2026</mark><i style="width:95%"></i><i style="width:60%"></i><mark>$ 31.900</mark><i style="width:75%"></i></div>
+            <div class="pase-flecha">→</div>
+            <div class="ficha"><div class="ficha-cabeza"><span>Datos</span></div><dl><div><dt>Fecha</dt><dd>12/11/2026</dd></div><div><dt>Total</dt><dd>$ 31.900</dd></div></dl><div class="ficha-pie">Listo para buscar</div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article id="integraciones" class="escena ancha">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">04</span>Integraciones</div>
+          <h2 class="escena-titulo">El pedido entra una vez y se carga en todos lados</h2>
+          <p>Conecto tu tienda, tu stock y tu administración. Nadie copia datos de un sistema a otro.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: entra un pedido en la tienda, se descuenta el stock, se carga la venta y te llega el aviso al celular.">
+          <div class="cadena"><div><small>Tienda</small><b>Entra un pedido</b></div><div><small>Depósito</small><b>Se descuenta el stock</b></div><div><small>Administración</small><b>Se carga la venta</b></div><div><small>Tu celular</small><b>Te llega el aviso</b></div></div>
+        </div>
+      </div>
+    </article>
   </section>
 
   <!-- PERFIL -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-20 bg-white">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12">
-
-      <div class="xl:col-span-5">
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Perfil</span>
-        <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-        <h2 class="text-4xl md:text-6xl 2xl:text-7xl font-black uppercase tracking-tight leading-none">
-          Entiendo el<br>negocio, no<br>solo el <span class="bg-[#f8e602] text-black px-2">código</span>.
-        </h2>
-      </div>
-
-      <div class="xl:col-span-7 flex flex-col justify-center">
-        <div class="space-y-6 text-lg md:text-xl leading-snug">
-          <p>
-            Vengo de <strong>operaciones en banca de inversión</strong>. Viví el proceso manual y lo sufrí, y por eso sé dónde se traba de verdad.
-          </p>
-          <p>
-            En mi rol actual <strong>automaticé 1.650 horas anuales</strong> de trabajo manual con Python, SQL y Alteryx. Es trabajo en producción, con datos sensibles, en una de las instituciones financieras más grandes del mundo.
-          </p>
-          <p>
-            Cuando automatizo un proceso, <strong>entiendo qué pasa en el negocio si sale mal</strong>. Eso separa a una automatización que aguanta de una que se rompe con el primer caso raro.
-          </p>
-        </div>
-      </div>
-
-      <div class="xl:col-span-5">
+  <section class="seccion border-b-2 border-black bg-white">
+    <div class="perfil max-w-7xl mx-auto">
+      <div class="perfil-foto">
         <div class="relative max-w-sm">
           <div class="absolute inset-0 bg-black translate-x-2 translate-y-2"></div>
           <div class="relative border-2 border-black bg-gray-200 aspect-[4/5] overflow-hidden">
@@ -312,14 +313,28 @@
           Finanzas · Tecnología · Buenos Aires
         </p>
       </div>
-
-      <div class="xl:col-span-7 flex flex-col justify-center">
-
+      <div class="perfil-texto">
+        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Perfil</span>
+        <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
+        <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">
+          Yo también hice<br>este trabajo <span style="white-space:nowrap" class="bg-[#f8e602] text-black px-2">a mano</span>.
+        </h2>
+        <div class="space-y-6 text-lg md:text-xl leading-snug">
+          <p>
+            Vengo de <strong>operaciones en banca de inversión</strong>: planillas, controles a mano y datos que no coinciden.
+          </p>
+          <p>
+            Ahí <strong>ahorré 1.650 horas</strong> de tareas manuales con Python y Alteryx.
+          </p>
+          <p>
+            Antes de automatizar algo pregunto <strong>qué pasa si falta un dato o viene mal cargado</strong>. Esos casos los resuelvo desde el principio.
+          </p>
+        </div>
         <div class="grid grid-cols-2 md:grid-cols-4 border-2 border-black">
           <div class="p-4 2xl:p-6 border-r-2 border-black">
             <div class="mono text-xs uppercase text-gray-600 mb-2">Automatizado</div>
             <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">1.650h</div>
-            <div class="mono text-xs uppercase mt-1">/ año</div>
+            <div class="mono text-xs uppercase mt-1">/ ahorradas</div>
           </div>
           <div class="p-4 2xl:p-6 border-r-0 md:border-r-2 border-black">
             <div class="mono text-xs uppercase text-gray-600 mb-2">Herramientas</div>
@@ -351,51 +366,31 @@
   </section>
 
   <!-- PROCESO -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-white">
+  <section class="border-b-2 border-black seccion bg-white">
     <div class="max-w-7xl mx-auto">
       <div class="mb-16">
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Proceso</span>
         <div class="w-12 h-[2px] bg-[#f8e602] mb-4"></div>
-        <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Cómo<br>trabajamos.</h2>
+        <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">Cómo trabajamos.</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 border-2 border-black">
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">01</div>
-          <div class="w-8 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Mapeo del proceso</h3>
-          <p class="text-sm leading-snug">Entiendo tu flujo actual de punta a punta. Dónde se pierde tiempo, dónde hay error humano.</p>
-        </div>
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">02</div>
-          <div class="w-8 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Propuesta y precio</h3>
-          <p class="text-sm leading-snug">Te muestro qué se puede automatizar, cuánto tiempo te ahorra y cuánto cuesta. Sin sorpresas.</p>
-        </div>
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">03</div>
-          <div class="w-8 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Lo armo y te muestro</h3>
-          <p class="text-sm leading-snug">Vas viendo avances y ajustamos sobre la marcha con lo que me decís.</p>
-        </div>
-        <div class="p-5 bg-black text-white">
-          <div class="mono text-xs uppercase tracking-widest text-gray-400 mb-3">04</div>
-          <div class="w-8 h-[2px] bg-[#f8e602] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Entrega y manual</h3>
-          <p class="text-sm leading-snug">Te dejo el sistema andando, documentado y explicado. Para que no dependas de mí.</p>
-        </div>
-      </div>
+      <ol class="pasos">
+        <li><span class="pasos-num" aria-hidden="true">1</span><h3>Me mostrás cómo lo hacés</h3><p>Vemos la tarea paso a paso y anoto dónde se va el tiempo y dónde aparecen los errores.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">2</span><h3>Propuesta y precio</h3><p>Te muestro qué se puede automatizar, cuánto tiempo te ahorra y cuánto cuesta.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">3</span><h3>Lo armo y te muestro</h3><p>Ves los avances y lo corrijo con lo que me decís.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">4</span><h3>Entrega y manual</h3><p>Te dejo el sistema andando y un manual para que lo use tu equipo.</p></li>
+      </ol>
     </div>
   </section>
 
   <!-- PRICING -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-black text-white">
+  <section class="border-b-2 border-black seccion bg-black text-white">
     <div class="max-w-7xl mx-auto">
       <div class="lg:flex lg:justify-between lg:items-end mb-16 gap-8">
         <div>
           <span class="mono text-sm uppercase bg-[#f8e602] text-black px-2 py-1 mb-8 inline-block">Precios</span>
           <div class="w-12 h-[2px] bg-[#00f0ff] mb-4"></div>
-          <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Tres formas<br>de trabajar<br>juntos.</h2>
+          <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">Qué podés contratar.</h2>
         </div>
         <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
           El precio se calcula sobre las horas que te ahorra. Lo acordamos antes de empezar.
@@ -410,11 +405,11 @@
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">A</span>
               <span class="mono text-xs uppercase text-gray-400">Script puntual</span>
             </div>
-            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Un proceso, una entrega.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Una tarea, una sola vez.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
-              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Automatización de un flujo concreto</span></li>
-              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Código documentado y entregado</span></li>
-              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Sesión de traspaso</span></li>
+              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Automatizo una tarea concreta</span></li>
+              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Te entrego el código documentado</span></li>
+              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Te enseño a usarlo</span></li>
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-gray-700">
@@ -429,11 +424,11 @@
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">B</span>
               <span class="mono text-xs uppercase">Sistema completo</span>
             </div>
-            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Varios flujos conectados.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Varias tareas conectadas.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
-              <li class="flex gap-3"><span>→</span><span>Múltiples procesos automatizados</span></li>
-              <li class="flex gap-3"><span>→</span><span>Documentación + soporte</span></li>
-              <li class="flex gap-3"><span>→</span><span>Iteración hasta que funcione</span></li>
+              <li class="flex gap-3"><span>→</span><span>Automatizo tareas que dependen una de otra</span></li>
+              <li class="flex gap-3"><span>→</span><span>Manual y soporte</span></li>
+              <li class="flex gap-3"><span>→</span><span>Pruebas y ajustes hasta cumplir lo acordado</span></li>
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-black/30">
@@ -447,11 +442,11 @@
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">C</span>
               <span class="mono text-xs uppercase text-gray-400">Continua</span>
             </div>
-            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Automatización mensual.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Mejoras todos los meses.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
-              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Optimización continua de procesos</span></li>
-              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Mantenimiento e iteración</span></li>
-              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Nuevos flujos a demanda</span></li>
+              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Reviso que lo automatizado siga andando</span></li>
+              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Corrijo y ajusto lo que haga falta</span></li>
+              <li class="flex gap-3"><span class="text-[#00f0ff]">→</span><span>Sumo tareas nuevas, según las horas acordadas</span></li>
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-gray-700">
@@ -464,10 +459,11 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contacto" class="p-6 md:p-12 md:py-32 bg-white flex flex-col items-center">
+  <section id="contacto" class="contacto-partido bg-white">
+    <div class="contacto-lado">
     <div class="max-w-2xl w-full text-center mb-12">
       <h2 class="text-4xl min-[375px]:text-5xl md:text-8xl font-black uppercase tracking-tight mb-4">Hablemos</h2>
-      <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Te respondo a la brevedad. Todo bajo NDA.</p>
+      <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Te contesto yo. Si hace falta, firmamos confidencialidad.</p>
     </div>
 
     <a data-goatcounter-click="whatsapp-automatizacion" data-goatcounter-title="Clic en WhatsApp (automatizacion)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20automatizar%20un%20proceso." target="_blank" rel="noopener" class="group max-w-2xl w-full mb-8 bg-[#00f0ff] text-black border-2 border-black p-6 md:p-8 flex items-center justify-between gap-4 shadow-[6px_6px_0_#000] hover:bg-black hover:text-[#00f0ff] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#000] transition-all">
@@ -481,22 +477,19 @@
       <span class="mono text-2xl md:text-3xl font-black group-hover:translate-x-1 transition-transform">→</span>
     </a>
 
-    <div class="max-w-2xl w-full flex items-center gap-4 mb-8">
-      <div class="flex-1 h-[2px] bg-black"></div>
-      <span class="mono text-xs uppercase tracking-widest text-gray-600">o por email</span>
-      <div class="flex-1 h-[2px] bg-black"></div>
     </div>
 
-    <div class="relative max-w-2xl w-full p-8 md:p-12 border border-black bg-white">
+    <div class="contacto-form relative bg-white">
+      <p class="mono text-sm uppercase font-bold tracking-widest mb-8">O por email</p>
 
       <!-- Success state -->
       <div id="formSuccess" role="status" class="hidden text-center py-12">
         <div class="inline-block bg-[#f8e602] text-black px-3 py-1 mono text-xs uppercase tracking-widest mb-6">Mensaje recibido</div>
         <h3 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-6">
-          Listo. Te respondo<br>en breve.
+          Listo,<br>me llegó.
         </h3>
         <p class="text-base md:text-lg leading-snug max-w-md mx-auto mb-8">
-          Te llega un mail desde <strong>cristian@hendelsec.com</strong> con los próximos pasos. Si es urgente, escribime por WhatsApp.
+          Te contesto desde <strong>cristian@hendelsec.com</strong>. Si es urgente, escribime por WhatsApp.
         </p>
         <a data-goatcounter-click="whatsapp-automatizacion" data-goatcounter-title="Clic en WhatsApp (automatizacion)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escrib%C3%AD%20por%20el%20formulario%20pero%20es%20urgente." target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-black text-[#00f0ff] mono text-sm uppercase font-bold tracking-widest px-6 py-3 hover:bg-[#00f0ff] hover:text-black transition-colors border-2 border-black">
           <iconify-icon icon="ri:whatsapp-fill" aria-hidden="true"></iconify-icon>
@@ -506,8 +499,8 @@
 
       <!-- Error state -->
       <div id="formError" role="alert" class="hidden text-center border-2 border-[#DC2626] bg-red-50 p-6 mb-6">
-        <p class="text-base font-bold mb-2">Algo salió mal.</p>
-        <p class="text-sm">No pudimos enviar tu mensaje. Probá de nuevo o escribime por WhatsApp.</p>
+        <p class="text-base font-bold mb-2">No pude confirmar el envío.</p>
+        <p class="text-sm">Probá de nuevo o escribime por WhatsApp.</p>
       </div>
 
       <form id="contactForm" action="https://formsubmit.co/cristian@hendelsec.com" method="POST" class="space-y-6">
@@ -518,7 +511,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre Completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
+            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors" required>
           </div>
           <div class="space-y-2">
             <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
@@ -531,7 +524,7 @@
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
-          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="Qué proceso querés automatizar..." class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors resize-none" required></textarea>
+          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="¿Qué tarea querés dejar de hacer a mano?" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#f8e602] transition-colors resize-none" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#f8e602] hover:bg-[#f8e602] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#f8e602] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
           <span class="btn-text">Quiero automatizar esto</span>
@@ -547,7 +540,7 @@
   <footer class="border-t-2 border-black p-6 md:p-12 md:flex justify-between items-end">
     <div class="mb-8 md:mb-0">
       <div class="text-4xl font-black uppercase tracking-tight">Hendel</div>
-      <div class="mono text-xs mt-2">Riesgo digital · Automatización © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
+      <div class="mono text-xs mt-2">Seguridad · Automatización · Webs © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
     </div>
     <div class="flex flex-col items-start md:items-end gap-6">
       <div class="flex flex-col items-start md:items-end mono text-lg md:text-xl uppercase font-black tracking-tighter space-y-3">
@@ -607,7 +600,8 @@
     }
     if (stickyCTA && window.innerWidth < 768) {
       var heroHeight = window.innerHeight * 0.85;
-      var nearContact = scrolled + window.innerHeight > docHeight * 0.85;
+      var contacto = document.getElementById('contacto');
+      var nearContact = contacto && contacto.getBoundingClientRect().top < window.innerHeight;
       if (scrolled > heroHeight && !nearContact) {
         stickyCTA.classList.add('visible');
         document.body.classList.add('sticky-visible');
@@ -629,13 +623,21 @@
     });
   }
 
-  // ===== Ocultar WhatsApp flotante cuando el footer entra en viewport =====
+  updateOnScroll();
+
+  // ===== WhatsApp flotante: se esconde si ya hay otro botón a la vista =====
   var fab = document.querySelector('.floating-whatsapp');
-  var footerEl = document.querySelector('footer');
-  if (fab && footerEl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function(entries) {
-      fab.classList.toggle('fab-hidden', entries[0].isIntersecting);
-    }).observe(footerEl);
+  if (fab && 'IntersectionObserver' in window) {
+    var tapan = [document.querySelector('footer')], aLaVista = [];
+    if (window.innerWidth < 768) tapan.push(document.querySelector('.hero-grid a'), document.querySelector('.contacto-lado'));
+    var ojoFab = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        aLaVista = aLaVista.filter(function(x) { return x !== e.target; });
+        if (e.isIntersecting) aLaVista.push(e.target);
+      });
+      fab.classList.toggle('fab-hidden', aLaVista.length > 0);
+    });
+    tapan.forEach(function(x) { if (x) ojoFab.observe(x); });
   }
 
   // Form AJAX
@@ -672,8 +674,8 @@
         return response.json();
       })
       .then(function(data) {
-        // FormSubmit puede responder 200 con success "false" (por ejemplo, si falta activar la casilla)
-        if (data && String(data.success) === 'false') throw new Error(data.message || 'No enviado');
+        // Solo se da por enviado si FormSubmit lo confirma
+        if (!data || String(data.success) !== 'true') throw new Error(data.message || 'No enviado');
         medir('enviado');
         form.classList.add('hidden');
         if (formSuccess) {
@@ -699,5 +701,6 @@
 })();
 </script>
 
+<script src="./escenas.js" defer></script>
 </body>
 </html>

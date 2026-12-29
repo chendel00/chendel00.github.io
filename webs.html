@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>Cristian Hendel — Webs</title>
-<meta name="description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses. Buenos Aires, Argentina.">
+<title>Cristian Hendel: arreglo y mantenimiento de webs</title>
+<meta name="description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Si querés, después la reviso todos los meses. Buenos Aires, Argentina.">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tu web, funcionando. Y alguien que la mire.">
-<meta property="og:description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses.">
+<meta property="og:description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Si querés, después la reviso todos los meses. Buenos Aires, Argentina.">
 <meta property="og:url" content="https://hendelsec.com/webs">
 <meta property="og:image" content="https://hendelsec.com/og-webs.png">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hendelsec.com/og-webs.png">
-<meta name="twitter:title" content="Cristian Hendel — Webs">
-<meta name="twitter:description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses.">
+<meta name="twitter:title" content="Cristian Hendel: arreglo y mantenimiento de webs">
+<meta name="twitter:description" content="Si tu web se cae, da error o muestra un aviso, la arreglo. Si querés, después la reviso todos los meses. Buenos Aires, Argentina.">
 
 <link rel="canonical" href="https://hendelsec.com/webs">
 <meta name="theme-color" content="#000000">
@@ -30,11 +30,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ff6a00'/><path d='M7 6h6v7h6V6h6v20h-6v-8h-6v8H7z' fill='%23000000'/></svg>">
 
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./escenas.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" integrity="sha384-ZBvlAMcOinSpqbKp+h0PpJxrDWCO8veRjvEhIc+Wg2Um8ZUKrbyNtJChA7FhNtCF" crossorigin="anonymous" defer></script>
 <style>
+  :root { --acento: #ff6a00; --acento-2: #ff6a00; }
   :root {
     --orange: #ff6a00;
     --ok: #0FFF50;
@@ -53,10 +55,6 @@
   }
   .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
-  /* Badge de estado: de "no abre" a "funcionando" (decorativo) */
-  .status-text { display: inline-block; min-width: 11ch; }
-  .status-dot { background: #DC2626; }
-  .is-ok .status-dot { background: var(--ok); }
 
   /* Scanline (top of hero) - orange */
   @keyframes flicker {
@@ -168,161 +166,148 @@
   <main id="contenido" tabindex="-1">
 
   <!-- HERO -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-20 overflow-hidden relative">
+  <section class="border-b-2 border-black seccion overflow-hidden relative">
     <div class="scanline absolute top-0 left-0 right-0 h-[3px] bg-[#ff6a00]"></div>
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-7xl mx-auto hero-grid">
+      <div>
+      <p class="firma mono">Cristian Hendel · HendelSec</p>
       <h1 class="font-black leading-[0.9] uppercase tracking-tight mb-8" style="font-size: min(5.5rem, max(7.5vw, min(2.4rem, 10vw)));">
         Tu web,<br>funcionando.<br>Y alguien<br><span class="bg-[#ff6a00] text-black px-2">que la mire.</span>
       </h1>
 
-      <!-- Badge: estado -->
-      <div class="inline-flex items-stretch bg-black overflow-hidden mb-10" aria-hidden="true">
-        <div class="flex items-center justify-center px-3 py-2 bg-[#ff6a00]">
-          <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
-            <rect x="1.5" y="2.5" width="14" height="12" stroke="#000" stroke-width="1.6"/>
-            <path d="M1.5 6.2H15.5" stroke="#000" stroke-width="1.6"/>
-          </svg>
-        </div>
-        <div class="flex items-center px-4 py-2.5 border-r border-[#222] mono text-xs uppercase tracking-widest" style="color:#aaa;">tu web</div>
-        <div id="status" class="is-ok flex items-center gap-2 px-4 py-2.5 mono text-xs uppercase tracking-widest text-white">
-          <span class="status-dot inline-block w-[7px] h-[7px] rounded-full pulse-dot"></span>
-          <span class="status-text">funcionando</span>
-        </div>
-      </div>
 
       <p class="text-xl md:text-2xl max-w-2xl font-bold leading-snug">
-        Si se cae, da error o muestra un aviso, la arreglo. Después la reviso todos los meses, para que no te enteres por un cliente.
+        Si se cae, da error o muestra un aviso, la arreglo. Si querés, después la reviso todos los meses, para que no te enteres por un cliente.
       </p>
 
       <div class="mt-10">
         <a data-goatcounter-click="whatsapp-webs" data-goatcounter-title="Clic en WhatsApp (webs)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escribo%20por%20tu%20web.%20Quiero%20que%20veas%20mi%20p%C3%A1gina." target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-black text-[#ff6a00] border-2 border-black px-8 py-5 mono uppercase font-bold tracking-widest text-sm md:text-base shadow-[6px_6px_0_#ff6a00] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#ff6a00] transition-all">
           Mandame tu web <span aria-hidden="true">→</span>
         </a>
+        <p class="sin-claves">Alcanza con el enlace. No necesito tus claves.</p>
+      </div>
+      </div>
+      <!-- Ejemplo animado: el texto de la portada dice lo mismo -->
+      <div class="demo" data-bucle="2900,2600,3000" data-paso="3">
+        <div class="demo-pasos" aria-hidden="true"><span>Falla</span><span>Arreglada</span><span>Cuidada</span></div>
+        <div class="demo-barra" aria-hidden="true"><span>ejemplo<span class="solo-ancho"> · tu web</span></span><span class="demo-estado e1" style="--luz:#DC2626">no seguro</span><span class="demo-estado e2" style="--luz:#0FFF50">funcionando</span><span class="demo-estado e3" style="--luz:#0FFF50">revisada</span></div>
+        <div aria-hidden="true">
+        <div class="demo-carga"><i></i></div>
+        <div class="demo-pantalla">
+          <div class="demo-vista demo-aviso v1">
+            <svg width="44" height="40" viewBox="0 0 44 40" fill="none"><path d="M22 3L41.5 37H2.5L22 3Z" stroke="#DC2626" stroke-width="4"/><path d="M22 15V25M22 29V33" stroke="#DC2626" stroke-width="4"/></svg>
+            <b>La conexión no es privada</b>
+            <span>Este sitio podría no ser seguro.</span>
+            <span class="boton-falso" style="margin-top:18px">Volver atrás</span>
+          </div>
+          <div class="demo-vista tienda v2 v3">
+            <div class="tienda-cabeza">Tu negocio<i></i></div>
+            <div class="tienda-portada">Lo que vendés,<br>a la vista.</div>
+            <div class="tienda-productos"><i></i><i></i><i></i></div>
+            <span class="boton-falso lleno">Hacer un pedido</span>
+          </div>
+        </div>
+        <div class="demo-pie"><span>Abre bien</span><span>Botones</span><span>Copia guardada</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <script>
-    (function() {
-      var box = document.getElementById('status');
-      if (!box || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-      var text = box.querySelector('.status-text');
-      box.classList.remove('is-ok');
-      text.textContent = 'no abre';
-      setTimeout(function() { text.textContent = 'arreglando'; }, 1600);
-      setTimeout(function() { text.textContent = 'funcionando'; box.classList.add('is-ok'); }, 3200);
-    })();
-  </script>
 
-  <!-- PROBLEMAS (4 cuadrantes) -->
-  <section class="grid grid-cols-1 md:grid-cols-2 border-b-2 border-black">
-
-    <article class="p-6 md:p-12 border-b-2 md:border-r-2 border-black flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">No abre</span>
-        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
-        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Tu cliente entra y no ve nada</h2>
-        <p class="text-lg leading-snug mb-8">Una página en blanco, un error o un botón que no lleva a ningún lado. Desde adentro es difícil darse cuenta.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Página en blanco</span>
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Error</span>
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Botón roto</span>
+  <!-- ESCENAS -->
+  <section class="escenas">
+    <h2 class="escenas-titulo">Lo que pasa cuando nadie la mira.</h2>
+    <article id="no-abre" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">01</span></div>
+          <h3 class="escena-titulo">Tu web no abre</h3>
+          <p>Tu cliente entra y no ve nada: una página en blanco, un error o un botón que no lleva a ningún lado. Desde adentro es difícil darse cuenta.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: una web que muestra un error y un botón que no lleva a ningún lado.">
+          <div class="ventana"><div class="ventana-barra">tu web</div>
+            <div class="error"><strong>Error</strong><p>Esta página no funciona.</p>
+              <div class="error-boton"><span class="boton-falso">Ver productos</span> no lleva a ningún lado</div></div></div>
+        </div>
       </div>
     </article>
-
-    <article class="p-6 md:p-12 border-b-2 border-black flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Aviso del navegador</span>
-        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
-        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">&ldquo;No seguro&rdquo;, antes que tus productos</h2>
-        <p class="text-lg leading-snug mb-8">Es lo primero que lee quien entra. Suele ser un certificado vencido o mal puesto, y tiene arreglo.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border border-[#DC2626] text-[#DC2626] px-3 py-1">⚠ No seguro</span>
-        <span class="px-3 py-1 text-gray-600">tu web</span>
-      </div>
-    </article>
-
-    <article class="p-6 md:p-12 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Desactualizada</span>
-        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
-        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Quedó como el día que la hicieron</h2>
-        <p class="text-lg leading-snug mb-8">Precios viejos, un teléfono que cambió, productos que ya no vendés. Y nadie a quien pedirle el cambio.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Precios</span>
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Contacto</span>
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Catálogo</span>
+    <article id="no-seguro" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">02</span></div>
+          <h3 class="escena-titulo">Tu web dice &ldquo;No&nbsp;seguro&rdquo;</h3>
+          <p>Es lo primero que lee quien entra, antes que tus productos. Suele ser un certificado vencido o mal puesto, y tiene arreglo.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: el navegador muestra No seguro al lado de la dirección, antes que los productos.">
+          <div class="ventana inseguro"><div class="ventana-barra"><span class="inseguro-cartel"><svg viewBox="0 0 44 40" fill="none"><path d="M22 3L41.5 37H2.5L22 3Z" stroke="currentColor" stroke-width="4"/><path d="M22 15V25M22 29V33" stroke="currentColor" stroke-width="4"/></svg>No seguro</span><span class="inseguro-url">tu web</span></div>
+            <div class="fantasmas"><i></i><i></i><i></i></div></div>
+        </div>
       </div>
     </article>
-
-    <article class="p-6 md:p-12 flex flex-col justify-between min-h-[360px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Pedidos y presupuestos</span>
-        <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
-        <h2 class="text-3xl lg:text-5xl font-black uppercase tracking-tight mb-6 leading-none">Que dejen de armarse a mano</h2>
-        <p class="text-lg leading-snug mb-8">El cliente elige, pone medidas o cantidad, y te llega el pedido listo para contestar. Sin pasar datos de un lado al otro.</p>
-      </div>
-      <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Cotizador</span>
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">Lista de precios</span>
-        <span class="border-l-2 border-[#ff6a00] px-3 py-1">WhatsApp</span>
+    <article id="vieja" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">03</span></div>
+          <h3 class="escena-titulo">Tu web quedó vieja</h3>
+          <p>Quedó como el día que la hicieron: precios viejos, un teléfono que cambió, productos que ya no vendés. Y nadie a quien pedirle el cambio.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: una lista de precios de 2019, con un producto que ya no se vende y un teléfono que cambió.">
+          <div class="lista"><div class="lista-cabeza"><b>Precios</b><span>2019</span></div>
+            <div class="lista-fila">Mesa de pino <span class="sello ok">precio viejo</span></div>
+            <div class="lista-fila">Silla tapizada <span class="sello">ya no se vende</span></div>
+            <div class="lista-fila">Teléfono del local <span class="sello ok">cambió</span></div></div>
+        </div>
       </div>
     </article>
-
+    <article id="pedidos" class="escena ancha">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">04</span></div>
+          <h3 class="escena-titulo">Armás los pedidos a mano</h3>
+          <p>Que se armen solos: el cliente elige el producto, pone medidas y cantidad, y te llega el pedido listo para contestar.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: varias preguntas sueltas de un cliente se convierten en un pedido completo, con producto, medida, cantidad y entrega.">
+          <div class="pase">
+            <div class="suelto"><span>Hola, ¿cuánto sale la mesa?</span><span>¿Qué medida buscás?</span><span>Una grande</span><span>¿Cuántas serían?</span></div>
+            <div class="pase-flecha">→</div>
+            <div class="ficha"><div class="ficha-cabeza"><span>Pedido nuevo</span><span>Completo</span></div>
+              <dl><div><dt>Producto</dt><dd>Mesa de pino</dd></div><div><dt>Medida</dt><dd>1,80 x 0,90 m</dd></div><div><dt>Cantidad</dt><dd>2</dd></div><div><dt>Entrega</dt><dd>A domicilio</dd></div></dl>
+              <div class="ficha-pie">Listo para contestar</div></div>
+          </div>
+        </div>
+      </div>
+    </article>
   </section>
 
   <!-- PROCESO -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-white">
+  <section class="border-b-2 border-black seccion bg-white">
     <div class="max-w-7xl mx-auto">
       <div class="mb-16">
         <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Proceso</span>
         <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
-        <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Cómo<br>trabajamos.</h2>
+        <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">Cómo trabajamos.</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 border-2 border-black">
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">01</div>
-          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Me la mandás</h3>
-          <p class="text-sm leading-snug">Me pasás la dirección de tu web y me contás qué te gustaría que haga.</p>
-        </div>
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">02</div>
-          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">Precio cerrado</h3>
-          <p class="text-sm leading-snug">Te digo qué tiene, qué conviene arreglar y cuánto sale. Antes de empezar.</p>
-        </div>
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">03</div>
-          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">La arreglo</h3>
-          <p class="text-sm leading-snug">Primero hago una copia de lo que hay. Después lo ves funcionando en tu celular.</p>
-        </div>
-        <div class="p-5 bg-black text-white">
-          <div class="mono text-xs uppercase tracking-widest text-gray-400 mb-3">04</div>
-          <div class="w-8 h-[2px] bg-[#ff6a00] mb-4"></div>
-          <h3 class="text-lg md:text-base lg:text-xl font-black uppercase tracking-tight leading-none mb-3">La cuido</h3>
-          <p class="text-sm leading-snug">Si querés, la reviso todos los meses. Si algo se rompe, te aviso yo.</p>
-        </div>
-      </div>
+      <ol class="pasos">
+        <li><span class="pasos-num" aria-hidden="true">1</span><h3>Me la mandás</h3><p>Me pasás la dirección de tu web y me contás qué te gustaría que haga.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">2</span><h3>Precio cerrado</h3><p>Te digo qué tiene, qué conviene arreglar y cuánto sale. Antes de empezar.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">3</span><h3>La arreglo</h3><p>Primero hago una copia de lo que hay. Después lo ves funcionando en tu celular.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">4</span><h3>La cuido</h3><p>Si querés, la reviso todos los meses. Si algo se rompe, te aviso yo.</p></li>
+      </ol>
     </div>
   </section>
 
   <!-- PRICING -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-black text-white">
+  <section class="border-b-2 border-black seccion bg-black text-white">
     <div class="max-w-7xl mx-auto">
       <div class="lg:flex lg:justify-between lg:items-end mb-16 gap-8">
         <div>
           <span class="mono text-sm uppercase bg-[#ff6a00] text-black px-2 py-1 mb-8 inline-block">Servicios</span>
           <div class="w-12 h-[2px] bg-[#ff6a00] mb-4"></div>
-          <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">Tres formas<br>de trabajar<br>juntos.</h2>
+          <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">Qué podés contratar.</h2>
         </div>
         <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
-          El precio lo acordamos por escrito antes de empezar. Sin sorpresas.
+          El precio lo acordamos por escrito antes de empezar. El arreglo y el mantenimiento se contratan por separado.
         </p>
       </div>
 
@@ -347,7 +332,7 @@
           </div>
         </div>
 
-        <div class="p-8 xl:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-white flex flex-col justify-between lg:min-h-[420px] bg-[#ff6a00] text-black relative">
+        <div id="mantenimiento" class="p-8 xl:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-white flex flex-col justify-between lg:min-h-[420px] bg-[#ff6a00] text-black relative">
           <div class="absolute top-0 right-0 bg-black text-[#ff6a00] mono text-xs uppercase font-bold px-3 py-1 tracking-widest">Recomendado</div>
           <div>
             <div class="flex items-baseline gap-3 mb-6">
@@ -356,9 +341,9 @@
             </div>
             <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Que siga andando.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
-              <li class="flex gap-3"><span>→</span><span>Revisión todos los meses</span></li>
-              <li class="flex gap-3"><span>→</span><span>Actualizaciones y copias de seguridad</span></li>
-              <li class="flex gap-3"><span>→</span><span>Aviso si algo se rompe o está por vencer</span></li>
+              <li class="flex gap-3"><span>→</span><span>Todos los meses reviso que la web abra y que anden los botones y formularios</span></li>
+              <li class="flex gap-3"><span>→</span><span>Me ocupo de actualizaciones, copias de seguridad y vencimientos</span></li>
+              <li class="flex gap-3"><span>→</span><span>Te mando un resumen de lo que revisé y lo que conviene hacer</span></li>
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-black/30">
@@ -373,7 +358,7 @@
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">C</span>
               <span class="mono text-xs uppercase text-gray-400">Pedidos y presupuestos</span>
             </div>
-            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Que trabaje por vos.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Que tome los pedidos.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
               <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Cotizador o lista de precios en tu web</span></li>
               <li class="flex gap-3"><span class="text-[#ff6a00]">→</span><span>Pedidos que llegan completos</span></li>
@@ -429,7 +414,8 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contacto" class="p-6 md:p-12 md:py-32 bg-white flex flex-col items-center">
+  <section id="contacto" class="contacto-partido bg-white">
+    <div class="contacto-lado">
     <div class="max-w-2xl w-full text-center mb-12">
       <h2 class="text-4xl min-[375px]:text-5xl md:text-8xl font-black uppercase tracking-tight mb-4">Hablemos</h2>
       <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Pasame tu web y te digo qué le veo.</p>
@@ -446,22 +432,19 @@
       <span class="mono text-2xl md:text-3xl font-black group-hover:translate-x-1 transition-transform">→</span>
     </a>
 
-    <div class="max-w-2xl w-full flex items-center gap-4 mb-8">
-      <div class="flex-1 h-[2px] bg-black"></div>
-      <span class="mono text-xs uppercase tracking-widest text-gray-600">o por email</span>
-      <div class="flex-1 h-[2px] bg-black"></div>
     </div>
 
-    <div class="relative max-w-2xl w-full p-8 md:p-12 border border-black bg-white">
+    <div class="contacto-form relative bg-white">
+      <p class="mono text-sm uppercase font-bold tracking-widest mb-8">O por email</p>
 
       <!-- Success state -->
       <div id="formSuccess" role="status" class="hidden text-center py-12">
         <div class="inline-block bg-[#ff6a00] text-black px-3 py-1 mono text-xs uppercase tracking-widest mb-6">Mensaje recibido</div>
         <h3 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-6">
-          Listo. Te respondo<br>en breve.
+          Listo,<br>me llegó.
         </h3>
         <p class="text-base md:text-lg leading-snug max-w-md mx-auto mb-8">
-          Te llega un mail desde <strong>cristian@hendelsec.com</strong> con los próximos pasos. Si es urgente, escribime por WhatsApp.
+          Te contesto desde <strong>cristian@hendelsec.com</strong>. Si es urgente, escribime por WhatsApp.
         </p>
         <a data-goatcounter-click="whatsapp-webs" data-goatcounter-title="Clic en WhatsApp (webs)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escrib%C3%AD%20por%20el%20formulario%20pero%20es%20urgente." target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-black text-[#ff6a00] mono text-sm uppercase font-bold tracking-widest px-6 py-3 hover:bg-[#ff6a00] hover:text-black transition-colors border-2 border-black">
           <iconify-icon icon="ri:whatsapp-fill" aria-hidden="true"></iconify-icon>
@@ -471,8 +454,8 @@
 
       <!-- Error state -->
       <div id="formError" role="alert" class="hidden text-center border-2 border-[#DC2626] bg-red-50 p-6 mb-6">
-        <p class="text-base font-bold mb-2">Algo salió mal.</p>
-        <p class="text-sm">No pudimos enviar tu mensaje. Probá de nuevo o escribime por WhatsApp.</p>
+        <p class="text-base font-bold mb-2">No pude confirmar el envío.</p>
+        <p class="text-sm">Probá de nuevo o escribime por WhatsApp.</p>
       </div>
 
       <form id="contactForm" action="https://formsubmit.co/cristian@hendelsec.com" method="POST" class="space-y-6">
@@ -483,7 +466,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre Completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
+            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors" required>
           </div>
           <div class="space-y-2">
             <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
@@ -496,7 +479,7 @@
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
-          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="Cuál es tu web y qué le pasa..." class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors resize-none" required></textarea>
+          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="¿Cuál es tu web y qué le pasa?" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#ff6a00] transition-colors resize-none" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#ff6a00] hover:bg-[#ff6a00] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#ff6a00] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
           <span class="btn-text">Quiero que la veas</span>
@@ -512,7 +495,7 @@
   <footer class="border-t-2 border-black p-6 md:p-12 md:flex justify-between items-end">
     <div class="mb-8 md:mb-0">
       <div class="text-4xl font-black uppercase tracking-tight">Hendel</div>
-      <div class="mono text-xs mt-2">Webs · Automatización · Riesgo digital © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
+      <div class="mono text-xs mt-2">Seguridad · Automatización · Webs © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
     </div>
     <div class="flex flex-col items-start md:items-end gap-6">
       <div class="flex flex-col items-start md:items-end mono text-lg md:text-xl uppercase font-black tracking-tighter space-y-3">
@@ -572,7 +555,8 @@
     }
     if (stickyCTA && window.innerWidth < 768) {
       var heroHeight = window.innerHeight * 0.85;
-      var nearContact = scrolled + window.innerHeight > docHeight * 0.85;
+      var contacto = document.getElementById('contacto');
+      var nearContact = contacto && contacto.getBoundingClientRect().top < window.innerHeight;
       if (scrolled > heroHeight && !nearContact) {
         stickyCTA.classList.add('visible');
         document.body.classList.add('sticky-visible');
@@ -594,13 +578,21 @@
     });
   }
 
-  // ===== Ocultar WhatsApp flotante cuando el footer entra en viewport =====
+  updateOnScroll();
+
+  // ===== WhatsApp flotante: se esconde si ya hay otro botón a la vista =====
   var fab = document.querySelector('.floating-whatsapp');
-  var footerEl = document.querySelector('footer');
-  if (fab && footerEl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function(entries) {
-      fab.classList.toggle('fab-hidden', entries[0].isIntersecting);
-    }).observe(footerEl);
+  if (fab && 'IntersectionObserver' in window) {
+    var tapan = [document.querySelector('footer')], aLaVista = [];
+    if (window.innerWidth < 768) tapan.push(document.querySelector('.hero-grid a'), document.querySelector('.contacto-lado'));
+    var ojoFab = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        aLaVista = aLaVista.filter(function(x) { return x !== e.target; });
+        if (e.isIntersecting) aLaVista.push(e.target);
+      });
+      fab.classList.toggle('fab-hidden', aLaVista.length > 0);
+    });
+    tapan.forEach(function(x) { if (x) ojoFab.observe(x); });
   }
 
   // Form AJAX
@@ -637,8 +629,8 @@
         return response.json();
       })
       .then(function(data) {
-        // FormSubmit puede responder 200 con success "false" (por ejemplo, si falta activar la casilla)
-        if (data && String(data.success) === 'false') throw new Error(data.message || 'No enviado');
+        // Solo se da por enviado si FormSubmit lo confirma
+        if (!data || String(data.success) !== 'true') throw new Error(data.message || 'No enviado');
         medir('enviado');
         form.classList.add('hidden');
         if (formSuccess) {
@@ -664,5 +656,6 @@
 })();
 </script>
 
+<script src="./escenas.js" defer></script>
 </body>
 </html>

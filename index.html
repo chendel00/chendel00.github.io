@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://hendelsec.goatcounter.com; connect-src 'self' https://formsubmit.co https://gc.zgo.at https://hendelsec.goatcounter.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>Cristian Hendel — Riesgo digital · Automatización</title>
-<meta name="description" content="Encuentro lo que le puede costar plata a tu plataforma y automatizo lo que te roba tiempo. Dos servicios, mismo enfoque: entender cómo funciona tu negocio.">
+<title>Cristian Hendel: seguridad, automatización y webs</title>
+<meta name="description" content="Busco fallas de seguridad en plataformas, automatizo tareas que se hacen a mano y arreglo webs que fallan. Buenos Aires, Argentina.">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cristian Hendel — Riesgo digital · Automatización">
-<meta property="og:description" content="Encuentro lo que le puede costar plata a tu plataforma y automatizo lo que te roba tiempo. Dos servicios, mismo enfoque: entender cómo funciona tu negocio.">
+<meta property="og:title" content="Cristian Hendel: seguridad, automatización y webs">
+<meta property="og:description" content="Busco fallas de seguridad en plataformas, automatizo tareas que se hacen a mano y arreglo webs que fallan. Buenos Aires, Argentina.">
 <meta property="og:url" content="https://hendelsec.com">
 <meta property="og:image" content="https://hendelsec.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hendelsec.com/og-image.png">
-<meta name="twitter:title" content="Cristian Hendel — Riesgo digital · Automatización">
-<meta name="twitter:description" content="Encuentro lo que le puede costar plata a tu plataforma y automatizo lo que te roba tiempo. Dos servicios, mismo enfoque: entender cómo funciona tu negocio.">
+<meta name="twitter:title" content="Cristian Hendel: seguridad, automatización y webs">
+<meta name="twitter:description" content="Busco fallas de seguridad en plataformas, automatizo tareas que se hacen a mano y arreglo webs que fallan. Buenos Aires, Argentina.">
 
 <link rel="canonical" href="https://hendelsec.com/">
 <meta name="theme-color" content="#000000">
@@ -31,11 +31,13 @@
 <!-- Favicon -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000000'/><path d='M7 6h6v7h6V6h6v20h-6v-8h-6v8H7z' fill='%230FFF50'/></svg>">
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./escenas.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" integrity="sha384-ZBvlAMcOinSpqbKp+h0PpJxrDWCO8veRjvEhIc+Wg2Um8ZUKrbyNtJChA7FhNtCF" crossorigin="anonymous" defer></script>
 <style>
+  :root { --acento: #0FFF50; --acento-2: #0FFF50; }
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.3; }
@@ -105,34 +107,6 @@
     transition: width 0.05s linear;
     box-shadow: 0 0 8px rgba(15, 255, 80, 0.4);
   }
-
-  /* Carousel: horizontal scroll snap for mobile process section */
-  .carousel-track {
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .carousel-track::-webkit-scrollbar { display: none; }
-  .carousel-card { scroll-snap-align: start; }
-
-  /* Carousel dots (scoped: evita colisión con .dot del hash-badge) */
-  /* 12px visibles + área táctil extendida invisible (~28px) */
-  #carouselDots .dot {
-    width: 12px;
-    height: 12px;
-    padding: 0;
-    border: 2px solid #000;
-    background: transparent;
-    transition: background 0.2s;
-    position: relative;
-    cursor: pointer;
-  }
-  #carouselDots .dot::before {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
-  #carouselDots .dot.active { background: #000; }
 
   /* Selección de texto en verde marca */
   /* Títulos: que las palabras no se peguen */
@@ -255,125 +229,110 @@
 
   <!-- HERO -->
   <section class="border-b-2 border-black p-6 md:p-12 md:py-20 overflow-hidden">
-    <div class="max-w-7xl mx-auto">
-      <h1 class="text-5xl sm:text-6xl md:text-8xl lg:text-[8.5rem] font-black leading-[0.9] uppercase tracking-tight mb-8">
-        Cristian Hendel
+    <div class="max-w-7xl mx-auto hero-grid">
+      <div>
+      <h1 class="font-black leading-[0.9] uppercase tracking-tight mb-8" style="font-size: min(7.6rem, max(8.6vw, min(3.4rem, 14vw)));">
+        Cristian<br>Hendel
       </h1>
       <div class="term-badge mb-10" aria-hidden="true">
         <div class="term-host">cris@hendelsec:~$</div>
         <div class="term-line">&gt;&nbsp;<span id="termTyped"></span><span class="term-cursor"></span></div>
       </div>
-      <p class="text-2xl md:text-4xl max-w-3xl font-bold leading-tight">
-        Encuentro lo que le puede costar plata a tu plataforma antes de que se lo encuentre otro.
+      <p class="text-2xl md:text-3xl max-w-2xl font-bold leading-tight">
+        Busco fallas en tu plataforma que muestran datos de tus clientes o te hacen perder plata. Si encuentro una, te la muestro en vivo.
       </p>
       <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
         <a href="#contacto" class="inline-flex items-center justify-center gap-3 bg-black text-[#0FFF50] border-2 border-black px-8 py-5 mono uppercase font-bold tracking-widest text-sm md:text-base shadow-[6px_6px_0_#0FFF50] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#0FFF50] transition-all">
           Pedí tu cotización <span aria-hidden="true">→</span>
         </a>
       </div>
+      </div>
+      <!-- Ejemplo animado: el texto de la portada dice lo mismo -->
+      <div class="demo puertas-demo" data-bucle="1300,1100,2900,2900" data-paso="4">
+        <div class="demo-barra"><span aria-hidden="true">ejemplo<span class="solo-ancho"> · tu plataforma</span></span><span class="demo-estado e1 e2" aria-hidden="true">revisando</span><span class="demo-estado e3" aria-hidden="true" style="--luz:#DC2626">CVSS 9.8</span><span class="demo-estado e4" aria-hidden="true">verificado</span></div>
+        <div role="img" aria-label="Ejemplo: reviso tres puertas de una plataforma, clientes, pedidos y facturas. La de facturas quedó abierta y se cierra.">
+          <div class="puertas">
+            <div class="puerta p1"><b>Clientes</b><div class="marco"><i class="adentro"></i><i class="hoja"></i></div><span class="sello ok">bien</span></div>
+            <div class="puerta p2"><b>Pedidos</b><div class="marco"><i class="adentro"></i><i class="hoja"></i></div><span class="sello ok">bien</span></div>
+            <div class="puerta p3"><b>Facturas</b><div class="marco"><i class="adentro"></i><i class="hoja"></i></div><span class="sello mal">abierta</span><span class="sello ok">cerrada</span></div>
+            <i class="mira"></i>
+          </div>
+          <div class="remate"><span class="r1 r2">Reviso puerta por puerta.</span><span class="r3">Una quedó abierta.</span><span class="r4">Ahora está cerrada.</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- QUADRANTS -->
-  <section class="grid grid-cols-1 md:grid-cols-2 border-b-2 border-black">
-
-    <article class="p-6 md:p-12 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-between min-h-[400px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Aplicaciones web</span>
-        <div class="w-12 h-[2px] bg-[#DC2626] mb-4"></div>
-        <h2 class="text-3xl lg:text-6xl font-black uppercase tracking-tight mb-6 leading-none">Cualquier usuario puede ver datos de otro</h2>
-        <p class="text-lg leading-snug mb-8">La mayoría de las brechas en aplicaciones web no requieren sofisticación. Son fallas de lógica de acceso que cualquiera puede explotar si sabe dónde mirar.</p>
-      </div>
-      <div class="mt-12">
-        <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-wrap gap-2">
-          <span class="border-l-2 border-[#DC2626] px-3 py-1 bg-white text-gray-600 tracking-wider">IDOR</span>
-          <span class="border-l-2 border-[#DC2626] px-3 py-1 bg-white text-gray-600 tracking-wider">SQLi</span>
-          <span class="border-l-2 border-[#DC2626] px-3 py-1 bg-white text-gray-600 tracking-wider">Broken Auth</span>
+  <!-- ESCENAS -->
+  <section class="escenas">
+    <article id="accesos" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">01</span>Aplicaciones web</div>
+          <h2 class="escena-titulo">Cualquier usuario puede ver datos de otro</h2>
+          <p>Pasa cuando el sistema controla que entraste, pero no controla de quién es la factura que estás pidiendo.</p>
+          <p class="claves">IDOR · SQLi · Broken Auth</p>
         </div>
-      </div>
-    </article>
-
-    <article class="p-6 md:p-12 border-b-2 md:border-b-0 border-black flex flex-col justify-between min-h-[400px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">APIs REST / GraphQL</span>
-        <div class="w-12 h-[2px] bg-[#DC2626] mb-4"></div>
-        <h2 class="text-3xl lg:text-6xl font-black uppercase tracking-tight mb-6 leading-none">Tu API expone más de lo que muestra la interfaz</h2>
-        <p class="text-lg leading-snug mb-8">Las APIs tienen superficie de ataque que el frontend oculta. Sin control de acceso correcto, un tercero puede extraer datos de otros usuarios sin credenciales especiales.</p>
-      </div>
-      <div class="mt-12">
-        <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-col sm:flex-row sm:flex-wrap sm:justify-between sm:items-center gap-3">
-          <span class="flex items-center gap-2">
-            <iconify-icon icon="lucide:file-text" class="text-lg" aria-hidden="true"></iconify-icon>facturacliente0431.pdf
-          </span>
-          <span class="bg-white border border-black px-3 py-1 text-red-600 tracking-tighter">acceso no autorizado</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="p-6 md:p-12 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-between min-h-[400px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Plataformas SaaS</span>
-        <div class="w-12 h-[2px] bg-[#DC2626] mb-4"></div>
-        <h2 class="text-3xl lg:text-6xl font-black uppercase tracking-tight mb-6 leading-none">Una falla expone a todos tus clientes a la vez</h2>
-        <p class="text-lg leading-snug mb-8">En plataformas con múltiples clientes, el aislamiento entre cuentas es crítico. Cuando falla, el golpe es legal y de reputación, y les llega a todos juntos.</p>
-      </div>
-      <div class="mt-12">
-        <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-col sm:flex-row sm:flex-wrap sm:justify-between sm:items-center gap-3">
-          <span class="border-l-2 border-[#DC2626] px-3 py-1 bg-black text-white mono text-xs uppercase font-bold">CVSS 9.4</span>
-          <span class="border-l-2 border-[#DC2626] px-3 py-1 bg-white mono text-xs uppercase font-bold">Impacto multi-cliente</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="p-6 md:p-12 flex flex-col justify-between min-h-[400px]">
-      <div>
-        <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Divulgación responsable</span>
-        <div class="w-12 h-[2px] bg-[#DC2626] mb-4"></div>
-        <h2 class="text-3xl lg:text-6xl font-black uppercase tracking-tight mb-6 leading-none">El problema se resuelve antes de que alguien se entere</h2>
-        <p class="text-lg leading-snug mb-8">Cuando encontramos algo, lo coordinamos directo con tu equipo técnico. Sin publicaciones ni exposición pública hasta que esté cerrado y verificado.</p>
-      </div>
-      <div class="mt-12">
-        <div class="bg-white border border-black p-5 mono text-xs uppercase font-bold flex flex-col sm:flex-row sm:flex-wrap sm:justify-between sm:items-center gap-3">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 bg-[#0FFF50] animate-pulse shadow-[0_0_10px_#0FFF50]"></span>
-            <span>estado: cerrado</span>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo ficticio: Juan entra a su cuenta y ve su factura. Después abre también la de Laura.">
+          <div class="cruza" data-bucle="2300,4000" data-veces="1" data-paso="2">
+            <div class="cruza-quien"><span>Entró Juan</span></div>
+            <div class="cruza-cajas"><div class="de-juan">Cuenta de Juan</div><div class="de-laura">Cuenta de Laura</div></div>
+            <div class="cruza-fichas">
+              <div class="cruza-ficha f1"><div><b>Factura de Juan</b><span class="sello ok">es suya</span></div><dl><dt>Dirección</dt><dd>Mitre 310</dd><dt>Total</dt><dd>$ 12.300</dd></dl></div>
+              <div class="cruza-ficha f2"><div><b>Factura de Laura</b><span class="sello">la ve Juan</span></div><dl><dt>Dirección</dt><dd>Calle 45, N.º 120</dd><dt>Total</dt><dd>$ 86.400</dd></dl></div>
+            </div>
           </div>
-          <span class="bg-white border border-black px-3 py-1">Proceso documentado</span>
         </div>
       </div>
     </article>
-
+    <article id="api" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">02</span>APIs REST / GraphQL</div>
+          <h2 class="escena-titulo">Tu API expone más de lo que muestra la interfaz</h2>
+          <p>La pantalla muestra dos datos, pero la API mandó seis. Quien mire lo que llega al navegador puede leer los otros cuatro.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: la pantalla muestra nombre y foto, pero la API manda también email, teléfono, documento y dirección.">
+          <div class="lados"><div><h4>Lo que muestra la pantalla</h4><ul><li>Nombre</li><li>Foto</li></ul></div>
+            <div><h4>Lo que manda la API</h4><ul><li>Nombre</li><li>Foto</li><li class="mal">Email</li><li class="mal">Teléfono</li><li class="mal">Documento</li><li class="mal">Dirección</li></ul></div></div>
+        </div>
+      </div>
+    </article>
+    <article id="clientes" class="escena">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">03</span>Plataformas SaaS</div>
+          <h2 class="escena-titulo">Una falla expone a todos tus clientes a la vez</h2>
+          <p>Si todos tus clientes usan el mismo sistema, una sola falla puede alcanzarlos a todos. Después hay que avisarles uno por uno.</p>
+          <p class="claves">Multi-tenant</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Ejemplo: una sola falla alcanza de a uno a los doce clientes de la plataforma.">
+          <div class="alarma" data-bucle="900,190,190,190,190,190,190,190,190,190,190,190,900" data-veces="1" data-paso="13">
+            <div class="alarma-cabeza"><b>Una falla</b></div>
+            <div class="panal"><span class="caido"><small>Cliente</small><b>A</b></span><span class="caido"><small>Cliente</small><b>B</b></span><span class="caido"><small>Cliente</small><b>C</b></span><span class="caido"><small>Cliente</small><b>D</b></span><span class="caido"><small>Cliente</small><b>E</b></span><span class="caido"><small>Cliente</small><b>F</b></span><span class="caido"><small>Cliente</small><b>G</b></span><span class="caido"><small>Cliente</small><b>H</b></span><span class="caido"><small>Cliente</small><b>I</b></span><span class="caido"><small>Cliente</small><b>J</b></span><span class="caido"><small>Cliente</small><b>K</b></span><span class="caido"><small>Cliente</small><b>L</b></span></div>
+            <div class="alarma-pie"><span>Clientes<br>expuestos</span><b><i data-cuenta>12</i>/12</b></div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article id="divulgacion" class="escena ancha">
+      <div class="escena-caja">
+        <div class="escena-texto">
+          <div class="escena-num"><span aria-hidden="true">04</span>Divulgación responsable</div>
+          <h2 class="escena-titulo">Te enterás vos primero</h2>
+          <p>Si encuentro algo, te aviso en privado y lo coordino con tu equipo técnico. La confidencialidad y los plazos quedan por escrito.</p>
+        </div>
+        <div class="escena-dibujo" role="img" aria-label="Cuatro pasos: la encuentro, te aviso solo a vos, tu equipo o yo la corregimos, y verifico que cerró.">
+          <div class="cadena"><div><small>1</small><b>La encuentro</b></div><div><small>2</small><b>Te aviso solo a vos</b></div><div><small>3</small><b>Tu equipo o yo la corregimos</b></div><div><small>4</small><b>Verifico que cerró</b></div></div>
+        </div>
+      </div>
+    </article>
   </section>
 
   <!-- BACKGROUND / WHY ME -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-20 bg-white">
-    <div class="max-w-7xl mx-auto">
-
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12">
-
-        <div class="xl:col-span-5">
-          <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Perfil</span>
-          <div class="w-12 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h2 class="text-4xl md:text-6xl 2xl:text-7xl font-black uppercase tracking-tight leading-none">
-            El riesgo<br>no está en<br>el código.<br>Está en tu <span class="text-[#0FFF50] bg-black px-2">negocio</span>.
-          </h2>
-        </div>
-
-        <div class="xl:col-span-7 flex flex-col justify-center">
-          <div class="space-y-6 text-lg md:text-xl leading-snug">
-            <p>
-              Vengo de <strong>operaciones en banca de inversión</strong>. Construí pipelines de datos, automaticé 1.650 horas anuales de procesos manuales, y empecé una Maestría en Finanzas antes de tocar mi primer payload.
-            </p>
-            <p>
-              Eso cambia cómo leo una plataforma. <strong>Miro flujos de negocio.</strong> Un IDOR es el cliente A viendo las facturas del cliente B. Una SQLi es un atacante con tu base de usuarios en una tarde.
-            </p>
-            <p>
-              Encuentro lo que encuentro porque <strong>entiendo qué tiene valor en tu plataforma</strong>.
-            </p>
-          </div>
-        </div>
-
-        <div class="xl:col-span-5">
+  <section class="seccion border-b-2 border-black bg-white">
+    <div class="perfil max-w-7xl mx-auto">
+      <div class="perfil-foto">
           <!-- Photo frame -->
           <div class="relative max-w-sm">
             <div class="absolute inset-0 bg-black translate-x-2 translate-y-2"></div>
@@ -392,20 +351,34 @@
           <p class="mono text-xs uppercase tracking-widest text-gray-600 mt-6 max-w-sm">
             Finanzas · Tecnología · Buenos Aires
           </p>
-        </div>
-
-        <div class="xl:col-span-7 flex flex-col justify-center">
-
+      </div>
+      <div class="perfil-texto">
+          <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Perfil</span>
+          <div class="w-12 h-[2px] bg-[#0FFF50] mb-4"></div>
+          <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">
+            Miro qué puede perder tu <span class="text-[#0FFF50] bg-black px-2">negocio</span>.
+          </h2>
+          <div class="space-y-6 text-lg md:text-xl leading-snug">
+            <p>
+              Vengo de <strong>operaciones en banca de inversión</strong>. Ahorré 1.650 horas de trabajo manual con automatizaciones y empecé una Maestría en Finanzas. Después me metí en seguridad.
+            </p>
+            <p>
+              Por eso, cuando reviso una plataforma, miro primero <strong>quién puede ver una factura ajena y quién puede cambiar un precio</strong>.
+            </p>
+            <p>
+              Cada falla te la explico por <strong>lo que le puede pasar a tu negocio</strong>. El detalle técnico va aparte, para tu equipo.
+            </p>
+          </div>
           <div class="grid grid-cols-2 md:grid-cols-4 border-2 border-black">
             <div class="p-4 2xl:p-6 border-r-2 border-black">
               <div class="mono text-xs uppercase text-gray-600 mb-2">Automatización</div>
               <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">1.650h</div>
-              <div class="mono text-xs uppercase mt-1">/ año</div>
+              <div class="mono text-xs uppercase mt-1">/ ahorradas</div>
             </div>
             <div class="p-4 2xl:p-6 border-r-0 md:border-r-2 border-black">
-              <div class="mono text-xs uppercase text-gray-600 mb-2">Crítico hallado</div>
-              <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">CVSS 9.8</div>
-              <div class="mono text-xs uppercase mt-1">/ multi-tenant</div>
+              <div class="mono text-xs uppercase text-gray-600 mb-2">Severidad</div>
+              <div class="text-2xl lg:text-3xl xl:text-[1.7rem] 2xl:text-[1.8rem] font-black tracking-tighter leading-none">CVSS</div>
+              <div class="mono text-xs uppercase mt-1">/ v3.1</div>
             </div>
             <div class="p-4 2xl:p-6 border-t-2 md:border-t-0 border-r-2 border-black">
               <div class="mono text-xs uppercase text-gray-600 mb-2">Formación</div>
@@ -427,150 +400,43 @@
             <span class="border-l-2 border-[#0FFF50] px-3 py-1 bg-white text-gray-600 tracking-wider">OWASP Top 10</span>
             <span class="border-l-2 border-[#0FFF50] px-3 py-1 bg-white text-gray-600 tracking-wider">curl_cffi</span>
           </div>
-
-        </div>
       </div>
-
     </div>
   </section>
 
   <!-- COMO TRABAJAMOS -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-white">
+  <section class="border-b-2 border-black seccion bg-white">
     <div class="max-w-7xl mx-auto">
 
       <!-- Section header -->
-      <div class="mb-16 lg:flex lg:justify-between lg:items-end gap-8">
+      <div class="pasos-cabeza">
         <div>
           <span class="mono text-sm uppercase bg-black text-white px-2 py-1 mb-8 inline-block">Proceso</span>
           <div class="w-12 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">
-            Cómo<br>trabajamos.
+          <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">
+            Cómo trabajamos.
           </h2>
-        </div>
-        <p class="mono text-xs md:text-sm uppercase tracking-widest max-w-md mt-8 lg:mt-0 leading-relaxed">
-          <span class="bg-black text-[#0FFF50] px-3 py-2 inline-block">Si no lo puedo demostrar en vivo, no me debés nada.</span>
-        </p>
-      </div>
-
-      <!-- DESKTOP GRID (hidden on mobile) -->
-      <div class="hidden md:grid md:grid-cols-3 xl:grid-cols-6 border-2 border-black">
-
-        <div class="p-5 border-b-2 xl:border-b-0 md:border-r-2 border-black relative">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">01</div>
-          <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h3 class="text-sm lg:text-lg xl:text-sm 2xl:text-base font-black uppercase tracking-tight leading-none mb-3">Reconocimiento pasivo</h3>
-          <p class="text-sm leading-snug">Solo información pública. Sin tocar tu infraestructura. Sin contrato.</p>
-        </div>
-
-        <div class="p-5 border-b-2 xl:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">02</div>
-          <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h3 class="text-sm lg:text-lg xl:text-sm 2xl:text-base font-black uppercase tracking-tight leading-none mb-3">Contacto inicial</h3>
-          <p class="text-sm leading-snug">Te aviso qué clase de hallazgo encontré. Sin detalles técnicos, sin presión.</p>
-        </div>
-
-        <div class="p-5 border-b-2 xl:border-b-0 lg:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">03</div>
-          <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h3 class="text-sm lg:text-lg xl:text-sm 2xl:text-base font-black uppercase tracking-tight leading-none mb-3">Un contrato, precios ya escritos</h3>
-          <p class="text-sm leading-snug">Autorización, confidencialidad y tabla de precios por severidad (CVSS) en un solo documento. Firmar no te cuesta nada.</p>
-        </div>
-
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">04</div>
-          <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h3 class="text-sm lg:text-lg xl:text-sm 2xl:text-base font-black uppercase tracking-tight leading-none mb-3">Auditoría sin costo</h3>
-          <p class="text-sm leading-snug">Verifico la severidad real con pruebas mínimas. Sin extraer datos, sin romper nada.</p>
-        </div>
-
-        <div class="p-5 border-b-2 md:border-b-0 md:border-r-2 border-black">
-          <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">05</div>
-          <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h3 class="text-sm lg:text-lg xl:text-sm 2xl:text-base font-black uppercase tracking-tight leading-none mb-3">Demo en vivo</h3>
-          <p class="text-sm leading-snug">Lo ves funcionando con tu equipo. Si no lo demuestro, no me debés nada. Si lo demuestro, el precio ya estaba escrito.</p>
-        </div>
-
-        <div class="p-5 bg-black text-white">
-          <div class="mono text-xs uppercase tracking-widest text-gray-400 mb-3">06</div>
-          <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h3 class="text-sm lg:text-lg xl:text-sm 2xl:text-base font-black uppercase tracking-tight leading-none mb-3">Reporte + acompañamiento</h3>
-          <p class="text-sm leading-snug">Reporte completo contra el primer pago. Remediación y re-test según el plan que elijas.</p>
-        </div>
-
-      </div>
-
-      <!-- MOBILE CAROUSEL (hidden on desktop) -->
-      <div class="md:hidden">
-        <div class="carousel-track flex overflow-x-auto border-2 border-black" id="processCarousel">
-
-          <div class="carousel-card flex-none w-[82vw] p-5 border-r-2 border-black relative">
-            <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">01 / 06</div>
-            <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-            <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-3">Reconocimiento pasivo</h3>
-            <p class="text-sm leading-snug">Solo información pública. Sin tocar tu infraestructura. Sin contrato.</p>
-          </div>
-
-          <div class="carousel-card flex-none w-[82vw] p-5 border-r-2 border-black">
-            <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">02 / 06</div>
-            <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-            <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-3">Contacto inicial</h3>
-            <p class="text-sm leading-snug">Te aviso qué clase de hallazgo encontré. Sin detalles técnicos, sin presión.</p>
-          </div>
-
-          <div class="carousel-card flex-none w-[82vw] p-5 border-r-2 border-black">
-            <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">03 / 06</div>
-            <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-            <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-3">Un contrato, precios ya escritos</h3>
-            <p class="text-sm leading-snug">Autorización, confidencialidad y tabla de precios por severidad (CVSS) en un solo documento. Firmar no te cuesta nada.</p>
-          </div>
-
-          <div class="carousel-card flex-none w-[82vw] p-5 border-r-2 border-black">
-            <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">04 / 06</div>
-            <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-            <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-3">Auditoría sin costo</h3>
-            <p class="text-sm leading-snug">Verifico la severidad real con pruebas mínimas. Sin extraer datos, sin romper nada.</p>
-          </div>
-
-          <div class="carousel-card flex-none w-[82vw] p-5 border-r-2 border-black">
-            <div class="mono text-xs uppercase tracking-widest text-gray-600 mb-3">05 / 06</div>
-            <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-            <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-3">Demo en vivo</h3>
-            <p class="text-sm leading-snug">Lo ves funcionando con tu equipo. Si no lo demuestro, no me debés nada. Si lo demuestro, el precio ya estaba escrito.</p>
-          </div>
-
-          <div class="carousel-card flex-none w-[82vw] p-5 bg-black text-white">
-            <div class="mono text-xs uppercase tracking-widest text-gray-400 mb-3">06 / 06</div>
-            <div class="w-8 h-[2px] bg-[#0FFF50] mb-4"></div>
-            <h3 class="text-xl font-black uppercase tracking-tight leading-none mb-3">Reporte + acompañamiento</h3>
-            <p class="text-sm leading-snug">Reporte completo contra el primer pago. Remediación y re-test según el plan que elijas.</p>
-          </div>
-
-        </div>
-
-        <!-- Dots indicator + swipe hint -->
-        <div class="flex flex-col items-center mt-6 gap-3">
-          <div class="flex justify-center gap-4" id="carouselDots">
-            <button type="button" class="dot active" data-step="0" aria-label="Paso 1 de 6"></button>
-            <button type="button" class="dot" data-step="1" aria-label="Paso 2 de 6"></button>
-            <button type="button" class="dot" data-step="2" aria-label="Paso 3 de 6"></button>
-            <button type="button" class="dot" data-step="3" aria-label="Paso 4 de 6"></button>
-            <button type="button" class="dot" data-step="4" aria-label="Paso 5 de 6"></button>
-            <button type="button" class="dot" data-step="5" aria-label="Paso 6 de 6"></button>
-          </div>
-          <p class="mono text-xs uppercase tracking-widest text-gray-600">← Deslizá para ver los 6 pasos →</p>
+          <p class="pasos-trato">Si no lo puedo demostrar en vivo, <mark>no me debés nada.</mark></p>
         </div>
       </div>
+
+      <ol class="pasos">
+        <li><span class="pasos-num" aria-hidden="true">1</span><h3>Reconocimiento pasivo</h3><p>Miro solo información pública. No entro a tus sistemas.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">2</span><h3>Contacto inicial</h3><p>Te cuento qué tipo de indicio vi y a qué parte del negocio puede afectar.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">3</span><h3>Un contrato, precios ya escritos</h3><p>Autorización, confidencialidad y precio según la gravedad (CVSS), en un solo documento.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">4</span><h3>Auditoría sin costo</h3><p>Compruebo qué tan grave es con la prueba más chica posible.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">5</span><h3>Demo en vivo</h3><p>Ves la falla en vivo, con tu equipo. Si la demuestro, vale el precio que ya firmamos.</p></li>
+        <li><span class="pasos-num" aria-hidden="true">6</span><h3>Reporte + acompañamiento</h3><p>El reporte va con el primer pago. La corrección y la nueva prueba dependen de la opción que elijas.</p></li>
+      </ol>
 
       <!-- Bottom note -->
-      <p class="mono text-xs uppercase tracking-widest mt-8">
-        <span class="bg-black text-[#0FFF50] px-3 py-2 inline-block leading-relaxed">Pasos 01 a 05 sin costo · Precios definidos antes de auditar · Ningún dato real de usuarios tocado en ninguna fase · ISO/IEC 29147</span>
-      </p>
+      <p class="pasos-nota"><strong>Firmar y auditar no cuesta.</strong> Si demuestro una falla, se aplica el precio ya acordado. No extraigo, modifico ni guardo datos de tus usuarios. ISO/IEC 29147.</p>
 
     </div>
   </section>
 
   <!-- PRICING -->
-  <section class="border-b-2 border-black p-6 md:p-12 md:py-32 bg-black text-white">
+  <section class="border-b-2 border-black seccion bg-black text-white">
     <div class="max-w-7xl mx-auto">
 
       <!-- Header -->
@@ -578,12 +444,12 @@
         <div>
           <span class="mono text-sm uppercase bg-white text-black px-2 py-1 mb-8 inline-block">Precios</span>
           <div class="w-12 h-[2px] bg-[#0FFF50] mb-4"></div>
-          <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tight leading-none">
-            Tres formas<br>de trabajar<br>juntos.
+          <h2 class="titulo-sec font-black uppercase tracking-tight leading-none">
+            Qué podés contratar.
           </h2>
         </div>
         <p class="mono text-xs md:text-sm uppercase tracking-widest text-gray-300 max-w-sm mt-8 lg:mt-0 leading-relaxed">
-          No cobramos por hora. Los precios por severidad están definidos antes de empezar la auditoría. Sin sorpresas, sin renegociación.
+          No cobro por hora. El precio de cada gravedad queda escrito antes de empezar y después no cambia.
         </p>
       </div>
 
@@ -597,11 +463,11 @@
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">A</span>
               <span class="mono text-xs uppercase text-gray-400">Solo reporte</span>
             </div>
-            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Identificación y documentación.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Qué encontré y cómo se arregla.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
-              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Auditoría completa de la superficie acordada</span></li>
-              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Informe ejecutivo + técnico con CVSS scoring</span></li>
-              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Reunión de presentación con el equipo técnico</span></li>
+              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Auditoría de todo lo que acordamos revisar</span></li>
+              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Un informe para vos y otro para tu equipo técnico, con puntaje CVSS</span></li>
+              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Reunión para explicarlo con tu equipo</span></li>
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-gray-700">
@@ -617,11 +483,11 @@
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">B</span>
               <span class="mono text-xs uppercase">Reporte + remediación</span>
             </div>
-            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Acompañamiento hasta el fix.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Te ayudo a arreglarlo.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
-              <li class="flex gap-3"><span>→</span><span>Todo lo del nivel A</span></li>
-              <li class="flex gap-3"><span>→</span><span>Consultoría técnica async durante 60 días</span></li>
-              <li class="flex gap-3"><span>→</span><span>Revisión de implementaciones propuestas</span></li>
+              <li class="flex gap-3"><span>→</span><span>Todo lo de la opción A</span></li>
+              <li class="flex gap-3"><span>→</span><span>Consultas por escrito durante 60 días, con horas acordadas</span></li>
+              <li class="flex gap-3"><span>→</span><span>Reviso los cambios que propone tu equipo</span></li>
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-black/30">
@@ -636,11 +502,11 @@
               <span class="text-6xl md:text-7xl font-black tracking-tighter leading-none">C</span>
               <span class="mono text-xs uppercase text-gray-400">Paquete completo</span>
             </div>
-            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Cierre verificado del ciclo.</h3>
+            <h3 class="text-xl min-[375px]:text-2xl lg:text-xl xl:text-2xl 2xl:text-3xl font-black uppercase tracking-tight mb-6 leading-none">Compruebo que quedó cerrado.</h3>
             <ul class="space-y-3 text-sm leading-relaxed">
-              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Todo lo del nivel B</span></li>
-              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Re-test sobre los fixes implementados</span></li>
-              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Certificado de cierre para clientes o auditoría</span></li>
+              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Todo lo de la opción B</span></li>
+              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Vuelvo a probar cada falla corregida</span></li>
+              <li class="flex gap-3"><span class="text-[#0FFF50]">→</span><span>Certificado de cierre para mostrarle a un cliente o a un auditor</span></li>
             </ul>
           </div>
           <div class="mt-10 pt-6 border-t border-gray-700">
@@ -659,10 +525,11 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contacto" class="p-6 md:p-12 md:py-32 bg-white flex flex-col items-center">
+  <section id="contacto" class="contacto-partido bg-white">
+    <div class="contacto-lado">
     <div class="max-w-2xl w-full text-center mb-12">
       <h2 class="text-4xl min-[375px]:text-5xl md:text-8xl font-black uppercase tracking-tight mb-4">Hablemos</h2>
-      <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Te respondo a la brevedad. Todo bajo NDA.</p>
+      <p class="mono text-sm uppercase font-bold tracking-widest text-gray-600">Te contesto yo. La confidencialidad queda por escrito.</p>
     </div>
 
     <!-- WhatsApp primary CTA -->
@@ -677,13 +544,9 @@
       <span class="mono text-2xl md:text-3xl font-black group-hover:translate-x-1 transition-transform">→</span>
     </a>
 
-    <!-- Divider -->
-    <div class="max-w-2xl w-full flex items-center gap-4 mb-8">
-      <div class="flex-1 h-[2px] bg-black"></div>
-      <span class="mono text-xs uppercase tracking-widest text-gray-600">o por email</span>
-      <div class="flex-1 h-[2px] bg-black"></div>
     </div>
-    <div class="relative max-w-2xl w-full p-8 md:p-12 border border-black bg-white">
+    <div class="contacto-form relative bg-white">
+      <p class="mono text-sm uppercase font-bold tracking-widest mb-8">O por email</p>
       <div class="corner-marker top-left"></div>
       <div class="corner-marker top-right"></div>
       <div class="corner-marker bottom-left"></div>
@@ -693,10 +556,10 @@
       <div id="formSuccess" role="status" class="hidden text-center py-12">
         <div class="inline-block bg-[#0FFF50] text-black px-3 py-1 mono text-xs uppercase tracking-widest mb-6">Mensaje recibido</div>
         <h3 class="text-4xl md:text-5xl font-black uppercase tracking-tight leading-none mb-6">
-          Listo. Te respondo<br>en breve.
+          Listo,<br>me llegó.
         </h3>
         <p class="text-base md:text-lg leading-snug max-w-md mx-auto mb-8">
-          Te llega un mail desde <strong>cristian@hendelsec.com</strong> con los próximos pasos. Si es urgente, escribime por WhatsApp.
+          Te contesto desde <strong>cristian@hendelsec.com</strong>. Si es urgente, escribime por WhatsApp.
         </p>
         <a data-goatcounter-click="whatsapp-seguridad" data-goatcounter-title="Clic en WhatsApp (seguridad)" href="https://wa.me/5491121615212?text=Hola%20Cristian%2C%20te%20escrib%C3%AD%20por%20el%20formulario%20de%20la%20web%20pero%20es%20urgente." target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-black text-[#0FFF50] mono text-sm uppercase font-bold tracking-widest px-6 py-3 hover:bg-[#0FFF50] hover:text-black transition-colors border-2 border-black">
           <iconify-icon icon="ri:whatsapp-fill" aria-hidden="true"></iconify-icon>
@@ -706,8 +569,8 @@
 
       <!-- Error state (hidden by default) -->
       <div id="formError" role="alert" class="hidden text-center py-8 border-2 border-[#DC2626] bg-red-50 p-6 mb-6">
-        <p class="text-base font-bold mb-2">Algo salió mal.</p>
-        <p class="text-sm mb-4">No pudimos enviar tu mensaje. Probá de nuevo o escribime por WhatsApp.</p>
+        <p class="text-base font-bold mb-2">No pude confirmar el envío.</p>
+        <p class="text-sm mb-4">Probá de nuevo o escribime por WhatsApp.</p>
       </div>
 
       <form id="contactForm" action="https://formsubmit.co/cristian@hendelsec.com" method="POST" class="space-y-6">
@@ -718,7 +581,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-2">
             <label for="f-nombre" class="mono text-xs uppercase font-bold block">Nombre</label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre Completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors" required>
+            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre completo" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors" required>
           </div>
           <div class="space-y-2">
             <label for="f-empresa" class="mono text-xs uppercase font-bold block">Empresa</label>
@@ -731,14 +594,14 @@
         </div>
         <div class="space-y-2">
           <label for="f-mensaje" class="mono text-xs uppercase font-bold block">Mensaje</label>
-          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="Contame sobre tu plataforma..." class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors resize-none" required></textarea>
+          <textarea id="f-mensaje" rows="4" name="mensaje" placeholder="¿Qué hace tu plataforma y qué te preocupa?" class="w-full border-b-2 border-black p-3 focus:outline-none focus:bg-gray-50 focus:border-[#0FFF50] transition-colors resize-none" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="w-full bg-black text-white font-black uppercase py-6 text-xl shadow-[4px_4px_0_#0FFF50] hover:bg-[#0FFF50] hover:text-black hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0FFF50] border-2 border-black transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
           <span class="btn-text">Pedí tu cotización</span>
           <span class="btn-loading hidden">Enviando...</span>
         </button>
       </form>
-      <p class="mt-8 text-center text-xs mono text-gray-600">Todo hallazgo bajo acuerdo de confidencialidad.</p>
+      <p class="mt-8 text-center text-xs mono text-gray-600">No mandes contraseñas ni datos de clientes por acá.</p>
     </div>
   </section>
 
@@ -748,7 +611,7 @@
   <footer class="border-t-2 border-black p-6 md:p-12 md:flex justify-between items-end">
     <div class="mb-8 md:mb-0">
       <div class="text-4xl font-black uppercase tracking-tight">Hendel</div>
-      <div class="mono text-xs mt-2">Riesgo digital · Automatización © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
+      <div class="mono text-xs mt-2">Seguridad · Automatización · Webs © 2026 · <a href="./privacidad.html" class="underline hover:opacity-60">Privacidad</a></div>
     </div>
     <div class="flex flex-col items-start md:items-end gap-6">
       <div class="flex flex-col items-start md:items-end mono text-lg md:text-xl uppercase font-black tracking-tighter space-y-3">
@@ -819,7 +682,8 @@
     // and hides when reaching the contact form (~85% of page) to avoid overlap
     if (stickyCTA && window.innerWidth < 768) {
       var heroHeight = window.innerHeight * 0.85;
-      var nearContact = scrolled + window.innerHeight > docHeight * 0.85;
+      var contacto = document.getElementById('contacto');
+      var nearContact = contacto && contacto.getBoundingClientRect().top < window.innerHeight;
       if (scrolled > heroHeight && !nearContact) {
         stickyCTA.classList.add('visible');
         document.body.classList.add('sticky-visible');
@@ -846,16 +710,23 @@
     });
   }
 
-  // ===== Ocultar WhatsApp flotante cuando el footer entra en viewport =====
+  updateOnScroll();
+
+  // ===== WhatsApp flotante: se esconde si ya hay otro botón a la vista =====
   var fab = document.querySelector('.floating-whatsapp');
-  var footerEl = document.querySelector('footer');
-  if (fab && footerEl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function(entries) {
-      fab.classList.toggle('fab-hidden', entries[0].isIntersecting);
-    }).observe(footerEl);
+  if (fab && 'IntersectionObserver' in window) {
+    var tapan = [document.querySelector('footer')], aLaVista = [];
+    if (window.innerWidth < 768) tapan.push(document.querySelector('.hero-grid a'), document.querySelector('.contacto-lado'));
+    var ojoFab = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        aLaVista = aLaVista.filter(function(x) { return x !== e.target; });
+        if (e.isIntersecting) aLaVista.push(e.target);
+      });
+      fab.classList.toggle('fab-hidden', aLaVista.length > 0);
+    });
+    tapan.forEach(function(x) { if (x) ojoFab.observe(x); });
   }
 
-  // ===== Form AJAX submission =====
   var form = document.getElementById('contactForm');
 
   // Métricas: solo cuenta si se envió o falló, nunca el contenido
@@ -895,8 +766,8 @@
         return response.json();
       })
       .then(function(data) {
-        // FormSubmit puede responder 200 con success "false" (por ejemplo, si falta activar la casilla)
-        if (data && String(data.success) === 'false') throw new Error(data.message || 'No enviado');
+        // Solo se da por enviado si FormSubmit lo confirma
+        if (!data || String(data.success) !== 'true') throw new Error(data.message || 'No enviado');
         medir('enviado');
         form.classList.add('hidden');
         if (formSuccess) {
@@ -927,10 +798,10 @@
   var termEl = document.getElementById('termTyped');
   if (termEl) {
     var frases = [
-      'mapeando superficie de ataque',
-      'leyendo flujos de negocio',
-      'verificando control de acceso',
-      'priorizando por impacto'
+      '¿quién ve esta factura?',
+      '¿quién cambia este precio?',
+      '¿esta cuenta es de quien entró?',
+      '¿qué pasa si esto se filtra?'
     ];
     var fi = 0, ci = 0, borrando = false;
     function termPaso() {
@@ -954,48 +825,9 @@
       setTimeout(termPaso, 600);
     }
   }
-
-  // ===== Carousel dots indicator =====
-  var carousel = document.getElementById('processCarousel');
-  var dotsContainer = document.getElementById('carouselDots');
-
-  if (carousel && dotsContainer) {
-    var dots = dotsContainer.querySelectorAll('.dot');
-
-    // Update active dot on scroll
-    var carouselTimeout;
-    carousel.addEventListener('scroll', function() {
-      clearTimeout(carouselTimeout);
-      carouselTimeout = setTimeout(function() {
-        var cards = carousel.querySelectorAll('.carousel-card');
-        var cardWidth = cards[0].offsetWidth;
-        var scrollLeft = carousel.scrollLeft;
-        var activeIndex = Math.round(scrollLeft / cardWidth);
-        activeIndex = Math.max(0, Math.min(activeIndex, dots.length - 1));
-
-        dots.forEach(function(dot, i) {
-          dot.classList.toggle('active', i === activeIndex);
-        });
-      }, 50);
-    }, { passive: true });
-
-    // Click dot to scroll to that step
-    dots.forEach(function(dot) {
-      dot.style.cursor = 'pointer';
-      dot.addEventListener('click', function() {
-        var idx = parseInt(this.dataset.step, 10);
-        var cards = carousel.querySelectorAll('.carousel-card');
-        if (cards[idx]) {
-          carousel.scrollTo({
-            left: cards[idx].offsetLeft - carousel.offsetLeft,
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
-  }
 })();
 </script>
 
+<script src="./escenas.js" defer></script>
 </body>
 </html>
